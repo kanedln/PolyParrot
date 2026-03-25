@@ -1,0 +1,1281 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>PollyLingua – Learn with Polly 🦜</title>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0b0e1a;--bg2:#111827;--card:rgba(255,255,255,.06);
+  --pu:#7c3aed;--cy:#06b6d4;--go:#f59e0b;--co:#f43f5e;--gr:#10b981;--pk:#ec4899;
+  --fb:'Plus Jakarta Sans',sans-serif;--fd:'Fredoka',sans-serif;
+  --r1:14px;--r2:22px;--r3:30px;--r4:40px;
+}
+body{font-family:var(--fb);background:var(--bg);min-height:100vh;margin:0;display:flex;justify-content:center;color:#e2e8f0;-webkit-font-smoothing:antialiased}
+.app{width:100%;max-width:430px;min-height:100vh;background:linear-gradient(180deg,#0f1729 0%,#111827 40%,#0d1525 100%);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.scr{flex:1;overflow-y:auto;padding-bottom:100px;scroll-behavior:smooth}
+.scr::-webkit-scrollbar{width:0}
+.bnav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:402px;background:rgba(10,10,22,.94);backdrop-filter:blur(28px);border:1px solid rgba(255,255,255,.07);border-radius:28px;display:flex;justify-content:space-around;align-items:center;padding:8px 6px;z-index:1000;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:7px 12px;border-radius:18px;transition:all .25s cubic-bezier(.34,1.56,.64,1);color:rgba(255,255,255,.25);font-size:9px;font-weight:700;letter-spacing:.04em;background:0;border:0;outline:0}
+.nb.on{color:#fff;background:linear-gradient(135deg,rgba(124,58,237,.45),rgba(6,182,212,.3));box-shadow:0 4px 16px rgba(124,58,237,.25)}
+.nb .ni{transition:transform .3s cubic-bezier(.34,1.56,.64,1);line-height:1}
+.nb.on .ni{transform:scale(1.12) translateY(-1px)}
+.crd{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--r2);backdrop-filter:blur(8px)}
+.crd-lg{border-radius:var(--r3)}.crd-sm{border-radius:var(--r1)}
+.btn{border-radius:100px;font-weight:700;cursor:pointer;transition:all .2s;border:0;outline:0;font-family:var(--fb);letter-spacing:.02em}
+.btn:active{transform:scale(.96)}
+.btn-p{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;box-shadow:0 6px 24px rgba(124,58,237,.35)}
+.btn-g{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;box-shadow:0 6px 20px rgba(245,158,11,.35)}
+.btn-gh{background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.1)}
+.btn-gr{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;box-shadow:0 6px 20px rgba(16,185,129,.3)}
+.btn-d{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+.gt{background:linear-gradient(135deg,#a78bfa,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.dp{font-family:var(--fd)}
+.ptrack{background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden}
+.pfill{height:100%;border-radius:100px;background:linear-gradient(90deg,#7c3aed,#06b6d4,#7c3aed);background-size:200%;animation:shim 2.5s linear infinite;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.pfg{background:linear-gradient(90deg,#f59e0b,#ef4444,#f59e0b);background-size:200%;animation:shim 2.5s linear infinite}
+.pfgr{background:linear-gradient(90deg,#10b981,#06b6d4,#10b981);background-size:200%;animation:shim 2.5s linear infinite}
+@keyframes shim{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes su{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pi{0%{opacity:0;transform:scale(.7)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes sk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes wv{0%,100%{height:6px}50%{height:34px}}
+@keyframes cf{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+@keyframes pr{0%{box-shadow:0 0 0 0 rgba(124,58,237,.5)}70%{box-shadow:0 0 0 14px rgba(124,58,237,0)}100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.su{animation:su .4s cubic-bezier(.22,1,.36,1) forwards}
+.pi{animation:pi .4s cubic-bezier(.34,1.56,.64,1) forwards}
+.fl{animation:fl 3s ease-in-out infinite}
+.bob{animation:bob 2.5s ease-in-out infinite}
+.flipw{perspective:1000px}
+.flipi{position:relative;width:100%;height:240px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.flipi.flipped{transform:rotateY(180deg)}
+.flipf{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:24px}
+.flipfr{background:linear-gradient(135deg,#7c3aed,#06b6d4)}.flipbk{background:linear-gradient(135deg,#059669,#0891b2);transform:rotateY(180deg)}
+.aopt{width:100%;padding:14px 18px;border-radius:18px;font-weight:700;font-size:15px;cursor:pointer;transition:all .2s;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.08);color:#e2e8f0;text-align:left;font-family:var(--fb)}
+.aopt:hover{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.08)}
+.aopt.ok{background:linear-gradient(135deg,#059669,#0891b2);border-color:transparent;color:#fff}
+.aopt.no{background:linear-gradient(135deg,#ef4444,#dc2626);border-color:transparent;color:#fff}
+.pcrd{aspect-ratio:1;border-radius:20px;cursor:pointer;transition:all .25s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08)}
+.pcrd.ok{background:linear-gradient(135deg,#059669,#0891b2);border-color:transparent;animation:pi .4s ease-out}
+.pcrd.no{background:linear-gradient(135deg,#ef4444,#dc2626);border-color:transparent;animation:sk .4s ease-out}
+.toast{position:fixed;bottom:115px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;padding:12px 24px;border-radius:100px;font-weight:700;font-size:13px;z-index:3000;box-shadow:0 8px 24px rgba(124,58,237,.4);white-space:nowrap;animation:pi .35s ease-out;font-family:var(--fb)}
+.wfm{display:flex;align-items:center;gap:3px;height:44px;justify-content:center}
+.wb{width:4px;background:linear-gradient(180deg,#7c3aed,#06b6d4);border-radius:100px;animation:wv .8s ease-in-out infinite}
+.wb:nth-child(1){animation-delay:0s}.wb:nth-child(2){animation-delay:.1s}.wb:nth-child(3){animation-delay:.2s}.wb:nth-child(4){animation-delay:.3s}.wb:nth-child(5){animation-delay:.4s}.wb:nth-child(6){animation-delay:.5s}.wb:nth-child(7){animation-delay:.3s}.wb:nth-child(8){animation-delay:.15s}
+.cdot{position:fixed;border-radius:3px;pointer-events:none;z-index:9999;animation:cf 2s ease-in forwards}
+.fld{width:100%;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;color:#fff;font-size:15px;font-family:var(--fb);font-weight:600;outline:0;transition:all .2s}
+.fld:focus{border-color:rgba(124,58,237,.5);background:rgba(124,58,237,.06);box-shadow:0 0 0 3px rgba(124,58,237,.1)}
+.fld::placeholder{color:rgba(255,255,255,.25)}
+textarea.fld{resize:none}
+.chip{padding:5px 13px;border-radius:100px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;border:1.5px solid rgba(255,255,255,.08);color:rgba(255,255,255,.4);background:rgba(255,255,255,.04);font-family:var(--fb)}
+.chip.on{background:linear-gradient(135deg,#7c3aed,#06b6d4);border-color:transparent;color:#fff;box-shadow:0 3px 12px rgba(124,58,237,.3)}
+.mdl-ov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:2000;display:flex;align-items:flex-end;justify-content:center;animation:fi .2s ease}
+.mdl-sh{width:100%;max-width:430px;background:linear-gradient(180deg,#1a1040,#0f1729);border-radius:28px 28px 0 0;padding:24px 20px 44px;border:1px solid rgba(255,255,255,.08);animation:su .35s cubic-bezier(.22,1,.36,1)}
+.wrow{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);margin-bottom:7px;transition:all .15s}
+.wrow:hover{background:rgba(255,255,255,.07)}
+.aw{display:inline;padding:1px 4px;border-radius:6px;cursor:pointer;transition:all .15s;font-size:16px;line-height:2.1}
+.aw-L{background:rgba(250,204,21,.25);color:#fde047;border-bottom:2px solid #facc15}
+.aw-K{background:rgba(96,165,250,.2);color:#93c5fd;border-bottom:2px solid #60a5fa}
+.aw-N{color:rgba(255,255,255,.6)}
+.lbr{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);margin-bottom:7px}
+.lbr.me{background:rgba(124,58,237,.15);border-color:rgba(124,58,237,.25)}
+.abg{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.abg.ul{background:linear-gradient(135deg,#7c3aed,#06b6d4);box-shadow:0 5px 18px rgba(124,58,237,.35)}
+.abg.lk{background:rgba(255,255,255,.06);border:2px dashed rgba(255,255,255,.12);filter:grayscale(1);opacity:.45}
+.isle{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1)}
+.isle:hover:not(.lkd){transform:scale(1.06)}
+.isle-o{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s;position:relative}
+.isle.cur .isle-o{animation:pr 2s ease-out infinite}
+.isle.lkd{cursor:not-allowed;opacity:.45}
+.isle.lkd .isle-o{border:2px dashed rgba(255,255,255,.15)}
+.chain{position:absolute;font-size:16px;bottom:-4px;right:-4px}
+.paywall{background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(239,68,68,.1));border:1.5px solid rgba(245,158,11,.3);border-radius:var(--r3);padding:28px 20px;text-align:center}
+.dzone{min-height:52px;border:2px dashed rgba(124,58,237,.35);border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;transition:all .2s;flex-wrap:wrap}
+.dtile{padding:8px 14px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;transition:all .15s;user-select:none;background:rgba(124,58,237,.2);border:1.5px solid rgba(124,58,237,.35);color:#c4b5fd}
+.dtile:active{transform:scale(1.08)}
+.dtile.placed{background:rgba(6,182,212,.2);border-color:rgba(6,182,212,.4);color:#67e8f9}
+.ph{padding:48px 20px 16px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const{useState,useEffect,useRef,useCallback,useMemo}=React;
+
+/* ── AUDIO ── */
+const ACtx=window.AudioContext||window.webkitAudioContext;let actx=null;
+function gctx(){if(!actx)actx=new ACtx();if(actx.state==='suspended')actx.resume();return actx}
+function tone(f,d,t='sine',v=.14){try{const c=gctx(),o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch{}}
+function sfxOk(){tone(523,.08,'sine',.12);setTimeout(()=>tone(659,.08,'sine',.12),80);setTimeout(()=>tone(784,.15,'sine',.15),160);setTimeout(()=>tone(1047,.25,'sine',.1),260)}
+function sfxNo(){tone(220,.15,'sawtooth',.08);setTimeout(()=>tone(180,.2,'sawtooth',.06),120)}
+function sfxTap(){tone(880,.04,'sine',.06)}
+function sfxPolly(){tone(1200,.06,'square',.05);setTimeout(()=>tone(1500,.08,'square',.06),70);setTimeout(()=>tone(1800,.06,'square',.04),150)}
+function sfxCoin(){tone(988,.06,'sine',.1);setTimeout(()=>tone(1319,.12,'sine',.1),80)}
+function sfxUnlock(){tone(440,.1,'triangle',.1);setTimeout(()=>tone(554,.1,'triangle',.1),100);setTimeout(()=>tone(659,.1,'triangle',.1),200);setTimeout(()=>tone(880,.2,'triangle',.12),300)}
+
+/* ── INDEXEDDB ── */
+function useDB(key,init){
+  const[val,sVal]=useState(init);const dbR=useRef(null);
+  useEffect(()=>{
+    const req=indexedDB.open('PollyLingua',1);
+    req.onupgradeneeded=e=>{try{e.target.result.createObjectStore('kv')}catch{}};
+    req.onsuccess=e=>{dbR.current=e.target.result;const tx=dbR.current.transaction('kv','readonly');const g=tx.objectStore('kv').get(key);g.onsuccess=()=>{if(g.result!==undefined)sVal(g.result)}};
+    return()=>{if(dbR.current){dbR.current.close();dbR.current=null}};
+  },[key]);
+  const set=useCallback(v=>{sVal(v);if(!dbR.current)return;try{const tx=dbR.current.transaction('kv','readwrite');tx.objectStore('kv').put(v,key)}catch{}},[key]);
+  return[val,set];
+}
+
+/* ══════════════════════════════════════════════
+   SVG STICKER ICON LIBRARY
+   Style: thick dark outline + white sticker border
+   Colors match app palette: purple/cyan/gold/green/coral
+══════════════════════════════════════════════ */
+function Ico({name,size=28,style={}}){
+  const s=3.6,r='round';
+  const G={strokeLinecap:r,strokeLinejoin:r};
+  const defs={
+    /* ── NAV ── */
+    home:(
+      <g>
+        <polygon points="32,5 60,29 52,29 52,59 38,59 38,42 26,42 26,59 12,59 12,29 4,29" fill="#7c3aed" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <rect x="26" y="42" width="12" height="17" rx="2" fill="#5b21b6" stroke="#1e293b" strokeWidth={s-0.8}/>
+        <rect x="37" y="31" width="9" height="10" rx="2" fill="#67e8f9" stroke="#1e293b" strokeWidth="2.5"/>
+      </g>),
+    map:(
+      <g>
+        <polygon points="6,12 20,8 20,52 6,56" fill="#86efac" stroke="#1e293b" strokeWidth={s-0.5} {...G}/>
+        <polygon points="44,8 58,12 58,56 44,52" fill="#fca5a5" stroke="#1e293b" strokeWidth={s-0.5} {...G}/>
+        <polygon points="20,8 44,12 44,52 20,52" fill="#fef9c3" stroke="#1e293b" strokeWidth={s-0.5} {...G}/>
+        <path d="M26,30 Q32,20 38,30" fill="none" stroke="#f59e0b" strokeWidth="3" strokeDasharray="4 3" {...G}/>
+        <circle cx="38" cy="30" r="5" fill="#ef4444" stroke="#1e293b" strokeWidth="2.5"/>
+        <line x1="38" y1="35" x2="38" y2="42" stroke="#1e293b" strokeWidth="2.5" strokeLinecap={r}/>
+      </g>),
+    book:(
+      <g>
+        <path d="M8,12 C8,12 20,9 32,16 C44,9 56,12 56,12 L56,52 C56,52 44,48 32,55 C20,48 8,52 8,52Z" fill="#0891b2" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <line x1="32" y1="16" x2="32" y2="55" stroke="#1e293b" strokeWidth="3"/>
+        <line x1="14" y1="24" x2="28" y2="22" stroke="rgba(255,255,255,.65)" strokeWidth="2.5" strokeLinecap={r}/>
+        <line x1="14" y1="31" x2="28" y2="29" stroke="rgba(255,255,255,.65)" strokeWidth="2.5" strokeLinecap={r}/>
+        <line x1="14" y1="38" x2="26" y2="36" stroke="rgba(255,255,255,.65)" strokeWidth="2.5" strokeLinecap={r}/>
+      </g>),
+    analyze:(
+      <g>
+        <circle cx="26" cy="26" r="19" fill="#10b981" stroke="#1e293b" strokeWidth={s}/>
+        <circle cx="26" cy="26" r="13" fill="#d1fae5" stroke="#1e293b" strokeWidth="2.5"/>
+        <line x1="20" y1="22" x2="32" y2="22" stroke="#065f46" strokeWidth="2.8" strokeLinecap={r}/>
+        <line x1="20" y1="27" x2="32" y2="27" stroke="#065f46" strokeWidth="2.8" strokeLinecap={r}/>
+        <line x1="20" y1="32" x2="28" y2="32" stroke="#065f46" strokeWidth="2.8" strokeLinecap={r}/>
+        <line x1="40" y1="40" x2="57" y2="57" stroke="#1e293b" strokeWidth={s+0.5} strokeLinecap={r}/>
+        <line x1="40" y1="40" x2="57" y2="57" stroke="#f59e0b" strokeWidth="2.5" strokeLinecap={r}/>
+      </g>),
+    profile:(
+      <g>
+        <circle cx="32" cy="22" r="14" fill="#ec4899" stroke="#1e293b" strokeWidth={s}/>
+        <circle cx="32" cy="22" r="8" fill="#fce7f3" stroke="#1e293b" strokeWidth="2.5"/>
+        <path d="M8,58 C8,44 18,36 32,36 C46,36 56,44 56,58" fill="#ec4899" stroke="#1e293b" strokeWidth={s} strokeLinecap={r}/>
+      </g>),
+    /* ── ACTIVITIES ── */
+    picmatch:(
+      <g>
+        <rect x="4" y="4" width="56" height="56" rx="8" fill="#7c3aed" stroke="#1e293b" strokeWidth={s}/>
+        <rect x="10" y="10" width="44" height="44" rx="4" fill="#ede9fe" stroke="#1e293b" strokeWidth="2.5"/>
+        <circle cx="21" cy="21" r="6" fill="#fbbf24" stroke="#1e293b" strokeWidth="2.5"/>
+        <path d="M10,42 L24,26 L34,36 L44,22 L54,38" fill="none" stroke="#10b981" strokeWidth="3" {...G}/>
+      </g>),
+    listen:(
+      <g>
+        <path d="M12,28 C12,16 21,8 32,8 C43,8 52,16 52,28 L52,36 C52,44 44,50 38,52 L38,58 L26,58 L26,52 C20,50 12,44 12,36Z" fill="#06b6d4" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <circle cx="32" cy="28" r="9" fill="#cffafe" stroke="#1e293b" strokeWidth="2.5"/>
+        <circle cx="32" cy="28" r="4" fill="#0891b2" stroke="#1e293b" strokeWidth="2"/>
+        <line x1="22" y1="58" x2="42" y2="58" stroke="#1e293b" strokeWidth={s} strokeLinecap={r}/>
+      </g>),
+    flash:(
+      <g>
+        <rect x="16" y="14" width="36" height="46" rx="5" fill="#fde68a" stroke="#1e293b" strokeWidth={s-0.5}/>
+        <rect x="10" y="8" width="36" height="46" rx="5" fill="#fbbf24" stroke="#1e293b" strokeWidth={s}/>
+        <rect x="4" y="4" width="36" height="46" rx="5" fill="#fff7ed" stroke="#1e293b" strokeWidth={s}/>
+        <line x1="11" y1="20" x2="33" y2="20" stroke="#92400e" strokeWidth="2.5" strokeLinecap={r}/>
+        <line x1="11" y1="27" x2="33" y2="27" stroke="#92400e" strokeWidth="2.5" strokeLinecap={r}/>
+        <line x1="11" y1="34" x2="24" y2="34" stroke="#92400e" strokeWidth="2.5" strokeLinecap={r}/>
+      </g>),
+    fill:(
+      <g>
+        <rect x="22" y="4" width="14" height="44" rx="5" fill="#f97316" stroke="#1e293b" strokeWidth={s} transform="rotate(10,29,26)"/>
+        <polygon points="19,50 33,50 26,60" fill="#fbbf24" stroke="#1e293b" strokeWidth="2.8" {...G} transform="rotate(10,26,55)"/>
+        <rect x="22" y="4" width="14" height="9" rx="4" fill="#1e293b" transform="rotate(10,29,8.5)"/>
+        <rect x="22" y="12" width="14" height="5" rx="0" fill="#fcd34d" stroke="none" transform="rotate(10,29,14.5)"/>
+      </g>),
+    drag:(
+      <g>
+        <rect x="3" y="6" width="27" height="20" rx="6" fill="#f43f5e" stroke="#1e293b" strokeWidth={s-0.5}/>
+        <rect x="34" y="6" width="27" height="20" rx="6" fill="#7c3aed" stroke="#1e293b" strokeWidth={s-0.5}/>
+        <rect x="3" y="38" width="27" height="20" rx="6" fill="#06b6d4" stroke="#1e293b" strokeWidth={s-0.5}/>
+        <rect x="34" y="38" width="27" height="20" rx="6" fill="#10b981" stroke="#1e293b" strokeWidth={s-0.5}/>
+        <line x1="16" y1="27" x2="16" y2="37" stroke="#1e293b" strokeWidth="2.5" strokeDasharray="3 2" strokeLinecap={r}/>
+        <line x1="47" y1="27" x2="47" y2="37" stroke="#1e293b" strokeWidth="2.5" strokeDasharray="3 2" strokeLinecap={r}/>
+      </g>),
+    /* ── GAMIFICATION ── */
+    lightning:(
+      <g>
+        <polygon points="36,3 17,34 28,34 22,61 47,26 34,26" fill="#fbbf24" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <polygon points="36,3 17,34 28,34 22,61 47,26 34,26" fill="none" stroke="#92400e" strokeWidth="1.5" {...G}/>
+      </g>),
+    flame:(
+      <g>
+        <path d="M32,60 C18,60 10,50 10,40 C10,30 18,22 20,14 C22,20 23,26 26,28 C24,16 30,6 38,2 C36,12 42,18 46,24 C52,30 54,38 54,44 C54,54 44,60 32,60Z" fill="#f97316" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <path d="M32,54 C24,54 20,48 20,44 C20,40 24,36 26,34 C26,38 29,40 31,40 C28,34 31,26 36,24 C35,30 39,34 41,38 C43,36 45,32 44,30 C47,36 46,54 32,54Z" fill="#fde047" stroke="none"/>
+      </g>),
+    crown:(
+      <g>
+        <polygon points="6,46 14,18 32,34 50,18 58,46" fill="#fbbf24" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <rect x="6" y="46" width="52" height="13" rx="4" fill="#f59e0b" stroke="#1e293b" strokeWidth={s}/>
+        <circle cx="14" cy="20" r="5" fill="#ef4444" stroke="#1e293b" strokeWidth="2.5"/>
+        <circle cx="32" cy="34" r="5" fill="#06b6d4" stroke="#1e293b" strokeWidth="2.5"/>
+        <circle cx="50" cy="20" r="5" fill="#10b981" stroke="#1e293b" strokeWidth="2.5"/>
+      </g>),
+    coin:(
+      <g>
+        <circle cx="32" cy="32" r="26" fill="#fbbf24" stroke="#1e293b" strokeWidth={s}/>
+        <circle cx="32" cy="32" r="20" fill="#f59e0b" stroke="#1e293b" strokeWidth="2"/>
+        <circle cx="32" cy="32" r="13" fill="#fbbf24" stroke="#1e293b" strokeWidth="1.5"/>
+        <path d="M32,22 L32,42 M27,26 C27,22 37,22 37,28 C37,32 27,32 27,36 C27,42 37,42 37,38" fill="none" stroke="#92400e" strokeWidth="3" {...G}/>
+      </g>),
+    coins:(
+      <g>
+        <ellipse cx="43" cy="48" rx="17" ry="8" fill="#fbbf24" stroke="#1e293b" strokeWidth="2.5"/>
+        <rect x="26" y="32" width="34" height="16" fill="#fbbf24" stroke="none"/>
+        <line x1="26" y1="32" x2="26" y2="48" stroke="#1e293b" strokeWidth="2.5"/>
+        <line x1="60" y1="32" x2="60" y2="48" stroke="#1e293b" strokeWidth="2.5"/>
+        <ellipse cx="43" cy="32" rx="17" ry="8" fill="#fde68a" stroke="#1e293b" strokeWidth="2.5"/>
+        <ellipse cx="21" cy="42" rx="14" ry="7" fill="#fbbf24" stroke="#1e293b" strokeWidth="2.5"/>
+        <rect x="7" y="28" width="28" height="14" fill="#fbbf24" stroke="none"/>
+        <line x1="7" y1="28" x2="7" y2="42" stroke="#1e293b" strokeWidth="2.5"/>
+        <line x1="35" y1="28" x2="35" y2="42" stroke="#1e293b" strokeWidth="2.5"/>
+        <ellipse cx="21" cy="28" rx="14" ry="7" fill="#fde68a" stroke="#1e293b" strokeWidth="2.5"/>
+      </g>),
+    rocket:(
+      <g>
+        <path d="M32,6 C36,6 48,16 52,28 L52,50 L32,58 L12,50 L12,28 C16,16 28,6 32,6Z" fill="#e0e7ff" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <path d="M32,6 C34,14 37,26 37,44 L32,48 L27,44 C27,26 30,14 32,6Z" fill="#6366f1" stroke="#1e293b" strokeWidth="2"/>
+        <circle cx="32" cy="30" r="9" fill="#67e8f9" stroke="#1e293b" strokeWidth="2.5"/>
+        <circle cx="32" cy="30" r="5" fill="#cffafe" stroke="#1e293b" strokeWidth="2"/>
+        <path d="M12,44 L4,54 L14,58 L12,50Z" fill="#f97316" stroke="#1e293b" strokeWidth="2.5" {...G}/>
+        <path d="M52,44 L60,54 L50,58 L52,50Z" fill="#f97316" stroke="#1e293b" strokeWidth="2.5" {...G}/>
+        <path d="M22,56 L18,64 L32,60 L46,64 L42,56" fill="#ef4444" stroke="#1e293b" strokeWidth="2.5" {...G}/>
+      </g>),
+    shield:(
+      <g>
+        <path d="M32,4 L56,14 L56,34 C56,48 44,58 32,62 C20,58 8,48 8,34 L8,14Z" fill="#3b82f6" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <path d="M32,4 L56,14 L56,34 C56,48 44,58 32,62 C20,58 8,48 8,34 L8,14Z" fill="none" stroke="rgba(255,255,255,.2)" strokeWidth="1.5"/>
+        <polygon points="32,18 35.5,28 46,28 37.5,34.5 41,44.5 32,38 23,44.5 26.5,34.5 18,28 28.5,28" fill="#fbbf24" stroke="#1e293b" strokeWidth="2.2" {...G}/>
+      </g>),
+    trophy:(
+      <g>
+        <path d="M14,6 L50,6 L50,36 C50,48 40,54 32,54 C24,54 14,48 14,36Z" fill="#fbbf24" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <path d="M14,12 C10,12 6,18 6,26 C6,32 10,36 16,34" fill="none" stroke="#1e293b" strokeWidth={s} strokeLinecap={r}/>
+        <path d="M50,12 C54,12 58,18 58,26 C58,32 54,36 48,34" fill="none" stroke="#1e293b" strokeWidth={s} strokeLinecap={r}/>
+        <rect x="26" y="54" width="12" height="6" rx="2" fill="#fbbf24" stroke="#1e293b" strokeWidth={s-0.5}/>
+        <rect x="18" y="60" width="28" height="5" rx="3" fill="#f59e0b" stroke="#1e293b" strokeWidth={s}/>
+        <circle cx="32" cy="28" r="10" fill="#fde68a" stroke="#1e293b" strokeWidth="2.5"/>
+        <polygon points="32,20 34,26 40,26 35.5,30 37.5,36 32,32 26.5,36 28.5,30 24,26 30,26" fill="#f59e0b" stroke="#92400e" strokeWidth="1"/>
+      </g>),
+    lock:(
+      <g>
+        <rect x="10" y="30" width="44" height="30" rx="7" fill="#64748b" stroke="#1e293b" strokeWidth={s}/>
+        <path d="M18,30 L18,20 C18,9 46,9 46,20 L46,30" fill="none" stroke="#1e293b" strokeWidth={s} strokeLinecap={r}/>
+        <circle cx="32" cy="44" r="7" fill="#fbbf24" stroke="#1e293b" strokeWidth="2.5"/>
+        <rect x="29" y="44" width="6" height="8" rx="3" fill="#f59e0b" stroke="#1e293b" strokeWidth="2"/>
+      </g>),
+    star:(
+      <g>
+        <polygon points="32,3 38,22 58,22 43,34 49,53 32,42 15,53 21,34 6,22 26,22" fill="#fbbf24" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <polygon points="32,10 36.5,23.5 50,23.5 39,31 43,44 32,36.5 21,44 25,31 14,23.5 27.5,23.5" fill="#fde68a" stroke="none"/>
+      </g>),
+    check:(
+      <g>
+        <circle cx="32" cy="32" r="27" fill="#10b981" stroke="#1e293b" strokeWidth={s}/>
+        <polyline points="14,32 26,44 50,20" fill="none" stroke="#fff" strokeWidth="5.5" strokeLinecap={r} strokeLinejoin={r}/>
+      </g>),
+    speaker:(
+      <g>
+        <rect x="6" y="22" width="16" height="20" rx="4" fill="#7c3aed" stroke="#1e293b" strokeWidth={s}/>
+        <polygon points="22,22 40,10 40,54 22,42" fill="#7c3aed" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <path d="M46,22 C52,26 52,38 46,42" fill="none" stroke="#1e293b" strokeWidth="3.2" strokeLinecap={r}/>
+        <path d="M52,16 C62,22 62,42 52,48" fill="none" stroke="#1e293b" strokeWidth="3.2" strokeLinecap={r}/>
+      </g>),
+    target:(
+      <g>
+        <circle cx="32" cy="32" r="27" fill="#f43f5e" stroke="#1e293b" strokeWidth={s}/>
+        <circle cx="32" cy="32" r="19" fill="#fff" stroke="#1e293b" strokeWidth="2.5"/>
+        <circle cx="32" cy="32" r="11" fill="#f43f5e" stroke="#1e293b" strokeWidth="2.5"/>
+        <circle cx="32" cy="32" r="5" fill="#fff" stroke="#1e293b" strokeWidth="2"/>
+      </g>),
+    thumb:(
+      <g>
+        <path d="M22,60 L22,36 L10,36 L10,60Z" fill="#7c3aed" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <path d="M22,36 L26,16 C26,10 36,10 36,18 L36,28 L54,28 C58,28 60,34 56,38 L52,52 C50,58 44,60 38,60 L22,60Z" fill="#a78bfa" stroke="#1e293b" strokeWidth={s} {...G}/>
+      </g>),
+    heart:(
+      <g>
+        <path d="M32,56 C32,56 6,40 6,22 C6,12 14,6 22,8 C26,9 30,12 32,16 C34,12 38,9 42,8 C50,6 58,12 58,22 C58,40 32,56 32,56Z" fill="#f43f5e" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <path d="M20,54 L16,62 M32,56 L32,64 M44,54 L48,62" stroke="#10b981" strokeWidth="3" strokeLinecap={r}/>
+        <circle cx="16" cy="64" r="3" fill="#10b981" stroke="#1e293b" strokeWidth="2"/>
+        <circle cx="32" cy="64" r="3" fill="#10b981" stroke="#1e293b" strokeWidth="2"/>
+        <circle cx="48" cy="64" r="3" fill="#10b981" stroke="#1e293b" strokeWidth="2"/>
+      </g>),
+    tropical:(
+      <g>
+        <path d="M30,62 C28,52 22,42 24,28 C18,34 10,28 12,18 C20,24 26,20 28,10 C32,18 36,14 40,8 C44,16 42,24 38,28 C44,20 52,20 54,26 C50,30 44,32 40,32 C43,42 40,54 32,62Z" fill="#22c55e" stroke="#1e293b" strokeWidth={s} {...G}/>
+        <ellipse cx="40" cy="52" rx="14" ry="10" fill="#fde68a" stroke="#1e293b" strokeWidth={s}/>
+        <path d="M30,44 L40,52" stroke="#1e293b" strokeWidth="2.5" strokeLinecap={r}/>
+        <path d="M34,42 L44,50" stroke="#1e293b" strokeWidth="2.5" strokeLinecap={r}/>
+        <line x1="36" y1="44" x2="44" y2="38" stroke="#22c55e" strokeWidth="2.5" strokeLinecap={r}/>
+      </g>),
+    pirate:(
+      <g>
+        <ellipse cx="32" cy="52" rx="28" ry="11" fill="#1e293b" stroke="#1e293b" strokeWidth={s-0.5}/>
+        <path d="M10,52 C10,52 14,24 22,18 C25,16 29,14 32,14 C35,14 39,16 42,18 C50,24 54,52 54,52Z" fill="#1e293b" stroke="#1e293b" strokeWidth={s-0.5} {...G}/>
+        <path d="M10,52 C10,52 14,24 22,18 C25,16 29,14 32,14 C35,14 39,16 42,18 C50,24 54,52 54,52Z" fill="#374151" stroke="none"/>
+        <path d="M6,42 C6,42 10,38 32,38 C54,38 58,42 58,42" fill="#ef4444" stroke="#1e293b" strokeWidth={s-0.5} strokeLinecap={r}/>
+        <circle cx="32" cy="10" r="6" fill="#fbbf24" stroke="#1e293b" strokeWidth="2.5"/>
+        <path d="M26,18 C22,14 26,8 32,8" fill="none" stroke="#1e293b" strokeWidth="2.5" strokeLinecap={r}/>
+        <text x="32" y="32" textAnchor="middle" fontSize="12" fill="#fff" fontWeight="bold">☠</text>
+      </g>),
+  };
+  const shape=defs[name];
+  if(!shape)return<span style={{fontSize:size*.7}}>{name}</span>;
+  return(
+    <svg viewBox="0 0 64 64" width={size} height={size} style={{display:'inline-block',verticalAlign:'middle',flexShrink:0,filter:'drop-shadow(0 1.5px 3px rgba(0,0,0,.25))',...style}}>
+      <defs>
+        <filter id={`sk${name}`} x="-30%" y="-30%" width="160%" height="160%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="exp"/>
+          <feFlood floodColor="#ffffff" result="wf"/>
+          <feComposite in="wf" in2="exp" operator="in" result="wb"/>
+          <feMerge><feMergeNode in="wb"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g filter={`url(#sk${name})`}>{shape}</g>
+    </svg>
+  );
+}
+
+/* ── POLLY MASCOT ── */
+const POLLY_VARIANTS={
+  teal:   {name:'Polly',  body:'#0ea5e9',body2:'#38bdf8',wing:'#0284c7',belly:'#e0f7fa',beak:'#f97316',ft:'#f59e0b',eye:'#1e293b', free:true, premium:false,req:null,  desc:'Your first companion'},
+  macaw:  {name:'Rio',    body:'#15803d',body2:'#22c55e',wing:'#1d4ed8',belly:'#fef08a',beak:'#f59e0b',ft:'#d97706',eye:'#1e293b', free:false,premium:true, req:null,  desc:'Rainforest royalty'},
+  scarlet:{name:'Blaze',  body:'#dc2626',body2:'#ef4444',wing:'#ea580c',belly:'#fef3c7',beak:'#fbbf24',ft:'#92400e',eye:'#1e293b', free:false,premium:true, req:null,  desc:'Bold & daring'},
+  azure:  {name:'Skye',   body:'#4f46e5',body2:'#818cf8',wing:'#0891b2',belly:'#ede9fe',beak:'#f97316',ft:'#6d28d9',eye:'#f8fafc', free:false,premium:true, req:null,  desc:'Cool as the sky'},
+  golden: {name:'Goldie', body:'#b45309',body2:'#f59e0b',wing:'#059669',belly:'#fef9c3',beak:'#92400e',ft:'#78350f',eye:'#1e293b', free:false,premium:false,req:'7d',  desc:'7-day streak reward'},
+  shadow: {name:'Onyx',   body:'#1e293b',body2:'#334155',wing:'#0f172a',belly:'#64748b',beak:'#f97316',ft:'#94a3b8',eye:'#f1f5f9', free:false,premium:true, req:null,  desc:'Mysterious & rare'},
+};
+function Polly({size=48,mood='happy',style={},variant=null}){
+  const vkey=variant||(window._pv||'teal');
+  const c=POLLY_VARIANTS[vkey]||POLLY_VARIANTS.teal;
+  const moods={happy:'😊',cheer:'🎉',think:'🤔',sad:'😢',love:'😍',cool:'😎'};
+  const h=Math.round(size*1.2);
+  return(
+    <div className="bob" style={{width:size,height:h,position:'relative',flexShrink:0,...style}}>
+      <svg viewBox="0 0 100 120" width={size} height={h} style={{overflow:'visible'}}>
+        <defs>
+          <filter id={`psk${vkey}`} x="-35%" y="-35%" width="170%" height="170%">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="3.5" result="exp"/>
+            <feFlood floodColor="#ffffff" result="wf"/>
+            <feComposite in="wf" in2="exp" operator="in" result="wb"/>
+            <feMerge><feMergeNode in="wb"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g filter={`url(#psk${vkey})`}>
+          {/* Wings */}
+          <path d="M22,60 C9,52 6,74 13,85 C17,91 25,89 26,82 L28,70Z" fill={c.wing} stroke="#1e293b" strokeWidth="2.5" strokeLinejoin="round"/>
+          <path d="M78,60 C91,52 94,74 87,85 C83,91 75,89 74,82 L72,70Z" fill={c.wing} stroke="#1e293b" strokeWidth="2.5" strokeLinejoin="round"/>
+          {/* Body */}
+          <ellipse cx="50" cy="73" rx="27" ry="30" fill={c.body} stroke="#1e293b" strokeWidth="2.5"/>
+          <ellipse cx="50" cy="73" rx="22" ry="25" fill={c.body2} stroke="none"/>
+          {/* Belly */}
+          <ellipse cx="50" cy="79" rx="15" ry="19" fill={c.belly} stroke="none"/>
+          <ellipse cx="46" cy="72" rx="5" ry="7" fill="rgba(255,255,255,.2)" stroke="none"/>
+          {/* Head */}
+          <circle cx="50" cy="35" r="28" fill={c.body} stroke="#1e293b" strokeWidth="2.5"/>
+          <circle cx="50" cy="35" r="23" fill={c.body2} stroke="none"/>
+          {/* Crest feathers */}
+          <path d="M38,9 C36,0 32,-2 35,5" stroke={c.wing} strokeWidth="4.5" fill="none" strokeLinecap="round"/>
+          <path d="M50,7 C50,-1 50,-2 50,5" stroke={c.wing} strokeWidth="4.5" fill="none" strokeLinecap="round"/>
+          <path d="M62,9 C64,0 68,-2 65,5" stroke={c.wing} strokeWidth="4.5" fill="none" strokeLinecap="round"/>
+          <circle cx="38" cy="4" r="3.5" fill={c.belly} stroke="#1e293b" strokeWidth="1.8"/>
+          <circle cx="50" cy="2" r="3.5" fill={c.belly} stroke="#1e293b" strokeWidth="1.8"/>
+          <circle cx="62" cy="4" r="3.5" fill={c.belly} stroke="#1e293b" strokeWidth="1.8"/>
+          {/* Eyes */}
+          <circle cx="38" cy="31" r="10" fill="white" stroke="#1e293b" strokeWidth="2.2"/>
+          <circle cx="62" cy="31" r="10" fill="white" stroke="#1e293b" strokeWidth="2.2"/>
+          <circle cx="39" cy="32" r="6.5" fill={c.eye}/>
+          <circle cx="63" cy="32" r="6.5" fill={c.eye}/>
+          <circle cx="41" cy="29" r="2.5" fill="white"/>
+          <circle cx="65" cy="29" r="2.5" fill="white"/>
+          <circle cx="37" cy="34" r="1.1" fill="rgba(255,255,255,.45)"/>
+          <circle cx="61" cy="34" r="1.1" fill="rgba(255,255,255,.45)"/>
+          {/* Cheek blush */}
+          <circle cx="26" cy="40" r="5.5" fill="#fca5a5" opacity=".45"/>
+          <circle cx="74" cy="40" r="5.5" fill="#fca5a5" opacity=".45"/>
+          {/* Beak */}
+          <path d="M43,43 C40,49 43,54 50,55 C57,54 60,49 57,43 C54,45 51,46 48,45Z" fill={c.beak} stroke="#1e293b" strokeWidth="2.2"/>
+          <path d="M43,43 C46,45 49,46 52,45 L57,43" stroke="rgba(0,0,0,.25)" strokeWidth="1.2" fill="none"/>
+          {/* Feet */}
+          <ellipse cx="40" cy="101" rx="9" ry="5" fill={c.body} stroke="#1e293b" strokeWidth="2"/>
+          <ellipse cx="60" cy="101" rx="9" ry="5" fill={c.body} stroke="#1e293b" strokeWidth="2"/>
+          <path d="M36,104 L32,114 M40,104 L40,114 M44,104 L48,114" stroke={c.ft} strokeWidth="3.2" fill="none" strokeLinecap="round"/>
+          <path d="M56,104 L52,114 M60,104 L60,114 M64,104 L68,114" stroke={c.ft} strokeWidth="3.2" fill="none" strokeLinecap="round"/>
+        </g>
+      </svg>
+      <div style={{position:'absolute',bottom:-2,right:-4,fontSize:Math.max(10,Math.round(size*.28)),lineHeight:1,pointerEvents:'none'}}>{moods[mood]||moods.happy}</div>
+    </div>
+  );
+}
+function PollySpeech({text,mood='happy',onDismiss}){
+  return(
+    <div className="pi" style={{display:'flex',alignItems:'flex-end',gap:10,padding:'0 20px',marginBottom:16}}>
+      <Polly size={50} mood={mood}/>
+      <div style={{flex:1,background:'rgba(74,222,128,.12)',border:'1px solid rgba(74,222,128,.2)',borderRadius:'18px 18px 18px 4px',padding:'11px 16px',position:'relative'}}>
+        <p style={{margin:0,fontSize:13,fontWeight:600,color:'#bbf7d0',lineHeight:1.5}}>{text}</p>
+        {onDismiss&&<button onClick={onDismiss} style={{position:'absolute',top:6,right:10,background:'none',border:'none',color:'rgba(255,255,255,.3)',cursor:'pointer',fontSize:14}}>✕</button>}
+      </div>
+    </div>
+  );
+}
+
+/* ── DATA ── */
+const V={
+  es:[
+    {id:1,w:'Hola',t:'Hello',c:'Greetings',ex:'Hola, ¿cómo estás?',e:'👋'},
+    {id:2,w:'Adiós',t:'Goodbye',c:'Greetings',ex:'Adiós, hasta mañana.',e:'👋'},
+    {id:3,w:'Gracias',t:'Thank you',c:'Polite',ex:'Gracias por tu ayuda.',e:'🙏'},
+    {id:4,w:'Por favor',t:'Please',c:'Polite',ex:'Un café, por favor.',e:'🙏'},
+    {id:5,w:'Madre',t:'Mother',c:'Family',ex:'Mi madre se llama María.',e:'👩'},
+    {id:6,w:'Padre',t:'Father',c:'Family',ex:'Mi padre trabaja aquí.',e:'👨'},
+    {id:7,w:'Hermano',t:'Brother',c:'Family',ex:'Mi hermano es ingeniero.',e:'👦'},
+    {id:8,w:'Hermana',t:'Sister',c:'Family',ex:'Mi hermana estudia medicina.',e:'👧'},
+    {id:9,w:'Pan',t:'Bread',c:'Food',ex:'El pan está fresco.',e:'🍞'},
+    {id:10,w:'Arroz',t:'Rice',c:'Food',ex:'El arroz es delicioso.',e:'🍚'},
+    {id:11,w:'Fruta',t:'Fruit',c:'Food',ex:'Las frutas son saludables.',e:'🍎'},
+    {id:12,w:'Agua',t:'Water',c:'Food',ex:'Bebe agua todos los días.',e:'💧'},
+    {id:13,w:'Café',t:'Coffee',c:'Food',ex:'Me encanta el café.',e:'☕'},
+    {id:14,w:'Casa',t:'House',c:'Places',ex:'Mi casa está cerca.',e:'🏠'},
+    {id:15,w:'Escuela',t:'School',c:'Places',ex:'Voy a la escuela cada día.',e:'🏫'},
+    {id:16,w:'Hospital',t:'Hospital',c:'Places',ex:'El hospital está lejos.',e:'🏥'},
+    {id:17,w:'Mercado',t:'Market',c:'Places',ex:'Compré frutas en el mercado.',e:'🏪'},
+    {id:18,w:'Libro',t:'Book',c:'Objects',ex:'Estoy leyendo un libro.',e:'📖'},
+    {id:19,w:'Gato',t:'Cat',c:'Animals',ex:'El gato duerme mucho.',e:'🐱'},
+    {id:20,w:'Perro',t:'Dog',c:'Animals',ex:'El perro corre rápido.',e:'🐶'},
+    {id:21,w:'Caballo',t:'Horse',c:'Animals',ex:'El caballo es fuerte.',e:'🐴'},
+    {id:22,w:'Pájaro',t:'Bird',c:'Animals',ex:'El pájaro canta bonito.',e:'🐦'},
+    {id:23,w:'Árbol',t:'Tree',c:'Nature',ex:'El árbol es muy alto.',e:'🌳'},
+    {id:24,w:'Flor',t:'Flower',c:'Nature',ex:'La flor es hermosa.',e:'🌸'},
+    {id:25,w:'Sol',t:'Sun',c:'Nature',ex:'El sol brilla hoy.',e:'☀️'},
+    {id:26,w:'Rojo',t:'Red',c:'Colors',ex:'El coche es rojo.',e:'🔴'},
+    {id:27,w:'Azul',t:'Blue',c:'Colors',ex:'El cielo es azul.',e:'🔵'},
+    {id:28,w:'Verde',t:'Green',c:'Colors',ex:'La hierba es verde.',e:'💚'},
+    {id:29,w:'Amarillo',t:'Yellow',c:'Colors',ex:'El sol es amarillo.',e:'💛'},
+    {id:30,w:'Blanco',t:'White',c:'Colors',ex:'La nieve es blanca.',e:'⬜'},
+  ],
+  fr:[
+    {id:1,w:'Bonjour',t:'Hello',c:'Greetings',ex:'Bonjour, comment allez-vous?',e:'👋'},
+    {id:2,w:'Au revoir',t:'Goodbye',c:'Greetings',ex:'Au revoir, à demain.',e:'👋'},
+    {id:3,w:'Merci',t:'Thank you',c:'Polite',ex:'Merci pour votre aide.',e:'🙏'},
+    {id:4,w:'S\'il vous plaît',t:'Please',c:'Polite',ex:'Un café, s\'il vous plaît.',e:'🙏'},
+    {id:5,w:'Mère',t:'Mother',c:'Family',ex:'Ma mère s\'appelle Marie.',e:'👩'},
+    {id:6,w:'Père',t:'Father',c:'Family',ex:'Mon père travaille ici.',e:'👨'},
+    {id:7,w:'Frère',t:'Brother',c:'Family',ex:'Mon frère est ingénieur.',e:'👦'},
+    {id:8,w:'Sœur',t:'Sister',c:'Family',ex:'Ma sœur étudie la médecine.',e:'👧'},
+    {id:9,w:'Pain',t:'Bread',c:'Food',ex:'Le pain est frais.',e:'🍞'},
+    {id:10,w:'Riz',t:'Rice',c:'Food',ex:'Le riz est délicieux.',e:'🍚'},
+    {id:11,w:'Fruit',t:'Fruit',c:'Food',ex:'Les fruits sont sains.',e:'🍎'},
+    {id:12,w:'Eau',t:'Water',c:'Food',ex:'Bois de l\'eau chaque jour.',e:'💧'},
+    {id:13,w:'Café',t:'Coffee',c:'Food',ex:'J\'adore le café.',e:'☕'},
+    {id:14,w:'Maison',t:'House',c:'Places',ex:'Ma maison est proche.',e:'🏠'},
+    {id:15,w:'École',t:'School',c:'Places',ex:'Je vais à l\'école chaque jour.',e:'🏫'},
+    {id:16,w:'Hôpital',t:'Hospital',c:'Places',ex:'L\'hôpital est loin.',e:'🏥'},
+    {id:17,w:'Marché',t:'Market',c:'Places',ex:'J\'ai acheté des fruits au marché.',e:'🏪'},
+    {id:18,w:'Livre',t:'Book',c:'Objects',ex:'Je lis un livre.',e:'📖'},
+    {id:19,w:'Chat',t:'Cat',c:'Animals',ex:'Le chat dort beaucoup.',e:'🐱'},
+    {id:20,w:'Chien',t:'Dog',c:'Animals',ex:'Le chien court vite.',e:'🐶'},
+    {id:21,w:'Cheval',t:'Horse',c:'Animals',ex:'Le cheval est fort.',e:'🐴'},
+    {id:22,w:'Oiseau',t:'Bird',c:'Animals',ex:'L\'oiseau chante bien.',e:'🐦'},
+    {id:23,w:'Arbre',t:'Tree',c:'Nature',ex:'L\'arbre est très grand.',e:'🌳'},
+    {id:24,w:'Fleur',t:'Flower',c:'Nature',ex:'La fleur est belle.',e:'🌸'},
+    {id:25,w:'Soleil',t:'Sun',c:'Nature',ex:'Le soleil brille aujourd\'hui.',e:'☀️'},
+    {id:26,w:'Rouge',t:'Red',c:'Colors',ex:'La voiture est rouge.',e:'🔴'},
+    {id:27,w:'Bleu',t:'Blue',c:'Colors',ex:'Le ciel est bleu.',e:'🔵'},
+    {id:28,w:'Vert',t:'Green',c:'Colors',ex:'L\'herbe est verte.',e:'💚'},
+    {id:29,w:'Jaune',t:'Yellow',c:'Colors',ex:'Le soleil est jaune.',e:'💛'},
+    {id:30,w:'Blanc',t:'White',c:'Colors',ex:'La neige est blanche.',e:'⬜'},
+  ],
+  de:[
+    {id:1,w:'Hallo',t:'Hello',c:'Greetings',ex:'Hallo, wie geht es Ihnen?',e:'👋'},
+    {id:2,w:'Auf Wiedersehen',t:'Goodbye',c:'Greetings',ex:'Auf Wiedersehen, bis morgen.',e:'👋'},
+    {id:3,w:'Danke',t:'Thank you',c:'Polite',ex:'Danke für Ihre Hilfe.',e:'🙏'},
+    {id:4,w:'Bitte',t:'Please',c:'Polite',ex:'Einen Kaffee, bitte.',e:'🙏'},
+    {id:5,w:'Mutter',t:'Mother',c:'Family',ex:'Meine Mutter heißt Maria.',e:'👩'},
+    {id:6,w:'Vater',t:'Father',c:'Family',ex:'Mein Vater arbeitet hier.',e:'👨'},
+    {id:7,w:'Bruder',t:'Brother',c:'Family',ex:'Mein Bruder ist Ingenieur.',e:'👦'},
+    {id:8,w:'Schwester',t:'Sister',c:'Family',ex:'Meine Schwester studiert Medizin.',e:'👧'},
+    {id:9,w:'Brot',t:'Bread',c:'Food',ex:'Das Brot ist frisch.',e:'🍞'},
+    {id:10,w:'Reis',t:'Rice',c:'Food',ex:'Der Reis ist lecker.',e:'🍚'},
+    {id:11,w:'Obst',t:'Fruit',c:'Food',ex:'Obst ist gesund.',e:'🍎'},
+    {id:12,w:'Wasser',t:'Water',c:'Food',ex:'Trink täglich Wasser.',e:'💧'},
+    {id:13,w:'Kaffee',t:'Coffee',c:'Food',ex:'Ich liebe Kaffee.',e:'☕'},
+    {id:14,w:'Haus',t:'House',c:'Places',ex:'Mein Haus ist nah.',e:'🏠'},
+    {id:15,w:'Schule',t:'School',c:'Places',ex:'Ich gehe jeden Tag zur Schule.',e:'🏫'},
+    {id:16,w:'Krankenhaus',t:'Hospital',c:'Places',ex:'Das Krankenhaus ist weit.',e:'🏥'},
+    {id:17,w:'Markt',t:'Market',c:'Places',ex:'Ich kaufte Obst auf dem Markt.',e:'🏪'},
+    {id:18,w:'Buch',t:'Book',c:'Objects',ex:'Ich lese ein Buch.',e:'📖'},
+    {id:19,w:'Katze',t:'Cat',c:'Animals',ex:'Die Katze schläft viel.',e:'🐱'},
+    {id:20,w:'Hund',t:'Dog',c:'Animals',ex:'Der Hund läuft schnell.',e:'🐶'},
+    {id:21,w:'Pferd',t:'Horse',c:'Animals',ex:'Das Pferd ist stark.',e:'🐴'},
+    {id:22,w:'Vogel',t:'Bird',c:'Animals',ex:'Der Vogel singt schön.',e:'🐦'},
+    {id:23,w:'Baum',t:'Tree',c:'Nature',ex:'Der Baum ist sehr hoch.',e:'🌳'},
+    {id:24,w:'Blume',t:'Flower',c:'Nature',ex:'Die Blume ist schön.',e:'🌸'},
+    {id:25,w:'Sonne',t:'Sun',c:'Nature',ex:'Die Sonne scheint heute.',e:'☀️'},
+    {id:26,w:'Rot',t:'Red',c:'Colors',ex:'Das Auto ist rot.',e:'🔴'},
+    {id:27,w:'Blau',t:'Blue',c:'Colors',ex:'Der Himmel ist blau.',e:'🔵'},
+    {id:28,w:'Grün',t:'Green',c:'Colors',ex:'Das Gras ist grün.',e:'💚'},
+    {id:29,w:'Gelb',t:'Yellow',c:'Colors',ex:'Die Sonne ist gelb.',e:'💛'},
+    {id:30,w:'Weiß',t:'White',c:'Colors',ex:'Der Schnee ist weiß.',e:'⬜'},
+  ],
+};
+const LC={es:'es-ES',fr:'fr-FR',de:'de-DE'};
+const LM={es:{name:'Spanish',flag:'🇪🇸'},fr:{name:'French',flag:'🇫🇷'},de:{name:'German',flag:'🇩🇪'}};
+const ISLANDS=[
+  {id:'greet',title:'Greeting Cove',icon:'tropical',color:'#7c3aed',total:4,free:true},
+  {id:'family',title:'Family Bay',icon:'heart',color:'#ec4899',total:4,free:true},
+  {id:'food',title:'Feast Island',icon:'coin',color:'#f59e0b',total:4,free:true},
+  {id:'places',title:'Explorer Peak',icon:'shield',color:'#10b981',total:4,free:true},
+  {id:'animal',title:'Safari Shore',icon:'star',color:'#06b6d4',total:3,free:true},
+  {id:'nature',title:'Rainforest',icon:'tropical',color:'#059669',total:3,free:false},
+  {id:'object',title:'Treasure Atoll',icon:'trophy',color:'#8b5cf6',total:3,free:false},
+  {id:'color',title:'Rainbow Reef',icon:'target',color:'#f97316',total:3,free:false},
+  {id:'number',title:'Count Castle',icon:'crown',color:'#e11d48',total:3,free:false},
+  {id:'verb',title:'Action Lagoon',icon:'rocket',color:'#0ea5e9',total:3,free:false},
+];
+const ACHIEVEMENTS=[
+  {id:'fw',title:'First Word',desc:'Learn your first word',icon:'star',req:s=>s.words>=1},
+  {id:'s3',title:'3-Day Streak',desc:'3 days in a row',icon:'flame',req:s=>s.streak>=3},
+  {id:'v25',title:'Word Collector',desc:'Learn 25 words',icon:'book',req:s=>s.words>=25},
+  {id:'v50',title:'Vocab Master',desc:'Learn 50 words',icon:'trophy',req:s=>s.words>=50},
+  {id:'l5',title:'Level 5',desc:'Reach level 5',icon:'crown',req:s=>s.level>=5},
+  {id:'s30',title:'Dedication',desc:'30-day streak',icon:'shield',req:s=>s.streak>=30},
+];
+const LB=[
+  {rank:1,name:'Sofia García',xp:4850,lvl:12,av:'🦊'},
+  {rank:2,name:'Marco Rossi',xp:4620,lvl:11,av:'🐺'},
+  {rank:3,name:'You',xp:2340,lvl:7,av:'🦜',me:true},
+  {rank:4,name:'Emma Watson',xp:2100,lvl:6,av:'🐼'},
+  {rank:5,name:'Liam Chen',xp:1890,lvl:5,av:'🐯'},
+  {rank:6,name:'Olivia Kim',xp:1650,lvl:5,av:'🦚'},
+  {rank:7,name:'Noah Benoit',xp:1420,lvl:4,av:'🦉'},
+];
+
+/* ── SMALL COMPONENTS ── */
+function Confetti(){
+  const C=['#7c3aed','#06b6d4','#f59e0b','#10b981','#ec4899','#f43f5e','#22d3ee','#fbbf24'];
+  const d=Array.from({length:30},(_,i)=>({id:i,color:C[i%C.length],left:`${Math.random()*100}%`,top:`${-10-Math.random()*30}px`,delay:`${Math.random()*.9}s`,w:`${5+Math.random()*10}px`,h:`${5+Math.random()*14}px`}));
+  return(<>{d.map(x=><div key={x.id} className="cdot" style={{background:x.color,left:x.left,top:x.top,width:x.w,height:x.h,animationDelay:x.delay}}/>)}</>);
+}
+function Toast({msg,onClose}){useEffect(()=>{const t=setTimeout(onClose,3200);return()=>clearTimeout(t)},[onClose]);return<div className="toast">🦜 {msg}</div>}
+function QuizShell({title,step,total,onBack,children}){
+  const pct=Math.round((step/total)*100);
+  return(<div className="su"><div className="ph" style={{background:'linear-gradient(180deg,rgba(124,58,237,.12),transparent)'}}>
+    <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:14}}>
+      <button onClick={()=>{sfxTap();onBack()}} className="btn btn-gh" style={{padding:'7px 13px',fontSize:17,display:'flex',alignItems:'center',gap:4}}><Ico name="home" size={18}/>Back</button>
+      <h2 className="dp" style={{color:'#fff',fontWeight:700,fontSize:18,margin:0,flex:1}}>{title}</h2>
+      <span style={{color:'#a78bfa',fontWeight:700,fontSize:13}}>{step}/{total}</span>
+    </div>
+    <div className="ptrack" style={{height:7}}><div className="pfill" style={{width:`${pct}%`,height:7}}/></div>
+  </div>{children}</div>);
+}
+function speak(word,lang){
+  if(!('speechSynthesis' in window))return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(word);
+  u.lang=LC[lang]||'es-ES';u.rate=.8;u.pitch=1.1;
+  window.speechSynthesis.speak(u);
+}
+
+/* ── ACTIVITIES ── */
+function PicMatch({onDone,lang}){
+  const Qs=useMemo(()=>{
+    const pool=(V[lang]||V.es).filter(w=>w.e&&w.e!=='📝');
+    const picked=pool.slice(0,5);
+    return picked.map(w=>{
+      const dist=pool.filter(x=>x.id!==w.id&&x.e!==w.e).sort(()=>Math.random()-.5).slice(0,3);
+      const opts=[w,...dist].sort(()=>Math.random()-.5);
+      return{p:w.t,n:w.w,ok:opts.findIndex(x=>x.id===w.id),o:opts.map(x=>x.e)};
+    });
+  },[lang]);
+  const[q,sQ]=useState(0),[sel,sSel]=useState(null),[conf,sConf]=useState(false);
+  const sc=useRef(0),[sd,sSD]=useState(0);
+  const pick=i=>{if(sel!==null)return;const ok=i===Qs[q].ok;sSel(i);if(ok){sc.current+=10;sSD(sc.current);sConf(true);sfxOk()}else sfxNo();setTimeout(()=>{sConf(false);if(q<Qs.length-1){sQ(q+1);sSel(null)}else onDone({type:'pic',score:sc.current})},1100)};
+  const c=Qs[q];
+  return(<>{conf&&<Confetti/>}<QuizShell title="Picture Match" step={q+1} total={Qs.length} onBack={()=>onDone(null)}>
+    <PollySpeech text={q===0?"Match the picture to the word! Let's go! 🎉":"Keep it up, superstar!"} mood="happy"/>
+    <div style={{padding:'0 20px 28px'}}>
+      <div className="crd" style={{padding:'22px 18px',textAlign:'center',marginBottom:18}}>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:10,marginBottom:4}}>
+          <Ico name="picmatch" size={22}/>
+          <p style={{color:'rgba(255,255,255,.45)',fontSize:12,margin:0}}>Select the correct picture</p>
+        </div>
+        <p className="dp" style={{color:'#fff',fontWeight:700,fontSize:30,margin:0}}>{c.p}</p>
+        <p style={{color:'#a78bfa',fontWeight:700,fontSize:15,margin:'3px 0 0'}}>{c.n}</p>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12}}>
+        {c.o.map((em,i)=><button key={i} onClick={()=>pick(i)} disabled={sel!==null} className={`pcrd ${sel===i?(i===c.ok?'ok':'no'):''}`}><span style={{fontSize:46}}>{em}</span></button>)}
+      </div>
+      <div className="crd" style={{padding:'11px 18px',textAlign:'center',marginTop:14}}>
+        <span style={{display:'flex',alignItems:'center',justifyContent:'center',gap:6}}><Ico name="lightning" size={18}/><span className="gt dp" style={{fontWeight:700,fontSize:19}}>{sd} XP</span></span>
+      </div>
+    </div>
+  </QuizShell></>);
+}
+
+function ListenQuiz({onDone,lang}){
+  const words=V[lang]||V.es;
+  const Qs=useMemo(()=>{
+    const ws=words.slice(0,5);
+    return ws.map(w=>{const opts=[w.t,...words.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.t)].sort(()=>Math.random()-.5);return{w:w.w,t:w.t,opts,ok:opts.indexOf(w.t)}});
+  },[lang]);
+  const[q,sQ]=useState(0),[sel,sSel]=useState(null),[playing,sP]=useState(false),[heard,sH]=useState(false);
+  const sc=useRef(0),[sd,sSD]=useState(0);
+  const doSpeak=useCallback(word=>{speak(word,lang);sP(true);sH(true);setTimeout(()=>sP(false),2000)},[lang]);
+  useEffect(()=>{const t=setTimeout(()=>doSpeak(Qs[q].w),400);return()=>clearTimeout(t)},[q]);
+  const pick=i=>{if(sel!==null||!heard)return;const ok=i===Qs[q].ok;sSel(i);if(ok){sc.current+=10;sSD(sc.current);sfxOk()}else sfxNo();setTimeout(()=>{if(q<Qs.length-1){sQ(q+1);sSel(null);sH(false)}else onDone({type:'listen',score:sc.current})},1100)};
+  const c=Qs[q];
+  return(<QuizShell title="Listening Quiz" step={q+1} total={Qs.length} onBack={()=>onDone(null)}>
+    <PollySpeech text={heard?"Now pick the English translation!":"Listen carefully… I'll play the word!"} mood={heard?"happy":"think"}/>
+    <div style={{padding:'0 20px 28px'}}>
+      <div className="crd" style={{padding:'22px 18px',textAlign:'center',marginBottom:18}}>
+        <button onClick={()=>doSpeak(c.w)} className="btn btn-p" style={{padding:'13px 30px',fontSize:15,display:'flex',alignItems:'center',gap:8,margin:'0 auto'}}>
+          <Ico name="speaker" size={20}/>{playing?'Playing…':'Replay'}
+        </button>
+        {playing&&<div className="wfm" style={{marginTop:12}}>{[...Array(8)].map((_,i)=><div key={i} className="wb"/>)}</div>}
+      </div>
+      <p style={{color:'rgba(255,255,255,.4)',fontSize:12,textAlign:'center',marginBottom:10}}>Select the English translation:</p>
+      <div style={{display:'flex',flexDirection:'column',gap:8}}>
+        {c.opts.map((o,i)=><button key={i} onClick={()=>pick(i)} disabled={sel!==null} className={`aopt ${sel===i?(i===c.ok?'ok':'no'):''}`} style={{opacity:heard?1:.35}}>{o}</button>)}
+      </div>
+      <div className="crd" style={{padding:'11px 18px',textAlign:'center',marginTop:14}}>
+        <span style={{display:'flex',alignItems:'center',justifyContent:'center',gap:6}}><Ico name="lightning" size={18}/><span className="gt dp" style={{fontWeight:700,fontSize:19}}>{sd} XP</span></span>
+      </div>
+    </div>
+  </QuizShell>);
+}
+
+function FlashCards({onDone,lang}){
+  const words=(V[lang]||V.es).slice(0,6);
+  const[i,sI]=useState(0),[fl,sF]=useState(false),[conf,sConf]=useState(false);
+  const sc=useRef(0),[sd,sSD]=useState(0);
+  const next=k=>{if(k){sc.current+=15;sSD(sc.current);sConf(true);sfxCoin();setTimeout(()=>sConf(false),1200)}if(i<words.length-1){sI(i+1);sF(false)}else onDone({type:'flash',score:sc.current})};
+  const c=words[i];
+  return(<>{conf&&<Confetti/>}<QuizShell title="Flashcards" step={i+1} total={words.length} onBack={()=>onDone(null)}>
+    <PollySpeech text="Tap to flip! Mark what you know." mood="happy"/>
+    <div style={{padding:'0 20px 28px'}}>
+      <div className="flipw" style={{marginBottom:18}} onClick={()=>{sF(!fl);sfxTap()}}>
+        <div className={`flipi ${fl?'flipped':''}`}>
+          <div className="flipf flipfr">
+            <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:4}}><Ico name="flash" size={18}/><span style={{color:'rgba(255,255,255,.6)',fontSize:12,fontWeight:700}}>{LM[lang]?.name||'Spanish'}</span></div>
+            <span className="dp" style={{color:'#fff',fontWeight:700,fontSize:38}}>{c.w}</span>
+            <span style={{color:'rgba(255,255,255,.4)',fontSize:12}}>Tap to flip ↩</span>
+          </div>
+          <div className="flipf flipbk">
+            <span style={{color:'rgba(255,255,255,.6)',fontSize:12,fontWeight:700}}>English</span>
+            <span className="dp" style={{color:'#fff',fontWeight:700,fontSize:38}}>{c.t}</span>
+            <span style={{color:'rgba(255,255,255,.4)',fontSize:12}}>Tap to flip back ↩</span>
+          </div>
+        </div>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12}}>
+        <button onClick={()=>next(false)} className="btn btn-gh" style={{padding:'13px',fontSize:13,display:'flex',alignItems:'center',justifyContent:'center',gap:6}}><Ico name="pirate" size={18}/>Still Learning</button>
+        <button onClick={()=>next(true)} className="btn btn-gr" style={{padding:'13px',fontSize:13,display:'flex',alignItems:'center',justifyContent:'center',gap:6}}><Ico name="check" size={18}/>I Know It!</button>
+      </div>
+      <div className="crd" style={{padding:'11px 18px',textAlign:'center',marginTop:14}}>
+        <span style={{display:'flex',alignItems:'center',justifyContent:'center',gap:6}}><Ico name="lightning" size={18}/><span className="gt dp" style={{fontWeight:700,fontSize:19}}>{sd} XP</span></span>
+      </div>
+    </div>
+  </QuizShell></>);
+}
+
+function DragDrop({onDone,lang}){
+  const ALL={
+    es:[{en:'She is my friend.',words:['Ella','es','mi','amiga'],extra:['somos','tiene']},{en:'I drink coffee.',words:['Yo','bebo','café'],extra:['habla','casa']},{en:'The dog runs fast.',words:['El','perro','corre','rápido'],extra:['gato','come']}],
+    fr:[{en:'She is my friend.',words:['Elle','est','mon','amie'],extra:['avons','dans']},{en:'I drink coffee.',words:['Je','bois','du','café'],extra:['mange','suis']},{en:'The dog runs fast.',words:['Le','chien','court','vite'],extra:['chat','mange']}],
+    de:[{en:'She is my friend.',words:['Sie','ist','meine','Freundin'],extra:['haben','durch']},{en:'I drink coffee.',words:['Ich','trinke','Kaffee'],extra:['esse','bin']},{en:'The dog runs fast.',words:['Der','Hund','läuft','schnell'],extra:['Katze','isst']}],
+  };
+  const Qs=ALL[lang]||ALL.es;
+  const[q,sQ]=useState(0),[placed,sPlaced]=useState([]),[pool,sPool]=useState([]);
+  const sc=useRef(0),[sd,sSD]=useState(0);
+  useEffect(()=>{sPlaced([]);sPool([...Qs[q].words,...Qs[q].extra].sort(()=>Math.random()-.5))},[q]);
+  const addWord=w=>{sfxTap();sPlaced(p=>[...p,w]);sPool(p=>p.filter(x=>x!==w))};
+  const removeWord=w=>{sfxTap();sPool(p=>[...p,w]);sPlaced(p=>p.filter(x=>x!==w))};
+  const check=()=>{const ok=placed.join(' ')===Qs[q].words.join(' ');if(ok){sc.current+=15;sSD(sc.current);sfxOk()}else sfxNo();setTimeout(()=>{if(q<Qs.length-1)sQ(q+1);else onDone({type:'drag',score:sc.current})},1200)};
+  const c=Qs[q];
+  return(<QuizShell title="Word Order" step={q+1} total={Qs.length} onBack={()=>onDone(null)}>
+    <PollySpeech text="Tap words to build the sentence! 🧩" mood="think"/>
+    <div style={{padding:'0 20px 28px'}}>
+      <div className="crd" style={{padding:'18px',textAlign:'center',marginBottom:16}}>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:8,marginBottom:4}}><Ico name="drag" size={20}/><p style={{color:'rgba(255,255,255,.45)',fontSize:12,margin:0}}>Arrange to say:</p></div>
+        <p className="dp" style={{color:'#fff',fontWeight:700,fontSize:20,margin:0}}>"{c.en}"</p>
+      </div>
+      <p style={{color:'rgba(255,255,255,.4)',fontSize:11,fontWeight:700,marginBottom:5,letterSpacing:'.04em'}}>YOUR ANSWER:</p>
+      <div className="dzone" style={{marginBottom:14}}>
+        {placed.length===0&&<span style={{color:'rgba(255,255,255,.2)',fontSize:12}}>Tap words below…</span>}
+        {placed.map((w,i)=><button key={i} onClick={()=>removeWord(w)} className="dtile placed">{w}</button>)}
+      </div>
+      <p style={{color:'rgba(255,255,255,.4)',fontSize:11,fontWeight:700,marginBottom:5,letterSpacing:'.04em'}}>AVAILABLE WORDS:</p>
+      <div style={{display:'flex',flexWrap:'wrap',gap:8,marginBottom:16}}>
+        {pool.map((w,i)=><button key={i} onClick={()=>addWord(w)} className="dtile">{w}</button>)}
+      </div>
+      <button onClick={check} disabled={placed.length===0} className="btn btn-p" style={{width:'100%',padding:'14px',fontSize:14,opacity:placed.length===0?.5:1,display:'flex',alignItems:'center',justifyContent:'center',gap:8}}>
+        <Ico name="check" size={18}/>Check Answer
+      </button>
+      <div className="crd" style={{padding:'11px 18px',textAlign:'center',marginTop:12}}>
+        <span style={{display:'flex',alignItems:'center',justifyContent:'center',gap:6}}><Ico name="lightning" size={18}/><span className="gt dp" style={{fontWeight:700,fontSize:19}}>{sd} XP</span></span>
+      </div>
+    </div>
+  </QuizShell>);
+}
+
+function FillBlank({onDone,lang}){
+  const ALL={
+    es:[{s:'_____ es mi amiga.',b:['Ella','Ellos','Nosotros','Ellas'],ok:0,h:'She is my friend.'},{s:'Yo _____ café.',b:['bebo','come','habla','tengo'],ok:0,h:'I drink coffee.'},{s:'El _____ corre rápido.',b:['perro','gato','libro','padre'],ok:0,h:'The dog runs fast.'}],
+    fr:[{s:'Je _____ du café.',b:['bois','mange','parle','lis'],ok:0,h:'I drink coffee.'},{s:'Elle est mon _____ .',b:['amie','maison','chat','livre'],ok:0,h:'She is my friend.'},{s:'Le _____ court vite.',b:['chien','chat','livre','pain'],ok:0,h:'The dog runs fast.'}],
+    de:[{s:'Ich _____ Kaffee.',b:['trinke','esse','lese','habe'],ok:0,h:'I drink coffee.'},{s:'Sie ist meine _____ .',b:['Freundin','Mutter','Schule','Katze'],ok:0,h:'She is my friend.'},{s:'Der _____ läuft schnell.',b:['Hund','Katze','Buch','Vater'],ok:0,h:'The dog runs fast.'}],
+  };
+  const Qs=ALL[lang]||ALL.es;
+  const[q,sQ]=useState(0),[sel,sSel]=useState(null);
+  const sc=useRef(0),[sd,sSD]=useState(0);
+  const pick=i=>{if(sel!==null)return;const ok=i===Qs[q].ok;sSel(i);if(ok){sc.current+=12;sSD(sc.current);sfxOk()}else sfxNo();setTimeout(()=>{if(q<Qs.length-1){sQ(q+1);sSel(null)}else onDone({type:'fill',score:sc.current})},1100)};
+  const c=Qs[q];
+  return(<QuizShell title="Fill the Blank" step={q+1} total={Qs.length} onBack={()=>onDone(null)}>
+    <PollySpeech text="Fill in the missing word! 🤔" mood="think"/>
+    <div style={{padding:'0 20px 28px'}}>
+      <div className="crd" style={{padding:'22px 18px',textAlign:'center',marginBottom:16}}>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:8,marginBottom:6}}><Ico name="fill" size={20}/></div>
+        <p className="dp" style={{color:'#fff',fontWeight:700,fontSize:22,margin:'0 0 6px'}}>{c.s}</p>
+        <p style={{color:'rgba(255,255,255,.4)',fontSize:12,margin:0}}>💡 {c.h}</p>
+      </div>
+      <div style={{display:'flex',flexDirection:'column',gap:8}}>
+        {c.b.map((b,i)=><button key={i} onClick={()=>pick(i)} disabled={sel!==null} className={`aopt ${sel===i?(i===c.ok?'ok':'no'):''}`}>{b}</button>)}
+      </div>
+      <div className="crd" style={{padding:'11px 18px',textAlign:'center',marginTop:12}}>
+        <span style={{display:'flex',alignItems:'center',justifyContent:'center',gap:6}}><Ico name="lightning" size={18}/><span className="gt dp" style={{fontWeight:700,fontSize:19}}>{sd} XP</span></span>
+      </div>
+    </div>
+  </QuizShell>);
+}
+
+function ActivityDone({result,onBack}){
+  useEffect(()=>{sfxPolly();setTimeout(sfxUnlock,400)},[]);
+  return(<div className="su" style={{padding:'50px 20px 28px',textAlign:'center'}}>
+    <Confetti/>
+    <Polly size={80} style={{margin:'0 auto 12px'}}/>
+    <h2 className="dp" style={{color:'#fff',fontWeight:700,fontSize:30,margin:'0 0 6px'}}>Lesson Complete!</h2>
+    <p style={{color:'rgba(255,255,255,.5)',fontSize:14,marginBottom:24}}>Squawk! Amazing work! 🦜🎉</p>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:10,marginBottom:24}}>
+      {[['lightning','XP',result.score],['target','Acc','80%'],['rocket','Time','2:34']].map(([ic,lb,vl])=>(
+        <div key={lb} className="crd" style={{padding:'14px 8px'}}>
+          <div style={{display:'flex',justifyContent:'center',marginBottom:4}}><Ico name={ic} size={24}/></div>
+          <div className="dp" style={{color:'#fff',fontWeight:700,fontSize:17,margin:'2px 0 1px'}}>{vl}</div>
+          <div style={{color:'rgba(255,255,255,.35)',fontSize:10}}>{lb}</div>
+        </div>
+      ))}
+    </div>
+    <button onClick={()=>{sfxTap();onBack()}} className="btn btn-p" style={{width:'100%',padding:'15px',fontSize:15,display:'flex',alignItems:'center',justifyContent:'center',gap:8}}>
+      <Ico name="rocket" size={20}/>Continue
+    </button>
+  </div>);
+}
+
+/* ── HOME ── */
+function Home({stats,onNav,onLang,lang}){
+  const hr=new Date().getHours();
+  const greet=hr<12?'Good Morning':hr<18?'Good Afternoon':'Good Evening';
+  const wotd=(V[lang]||V.es)[Math.floor(Date.now()/86400000)%(V[lang]||V.es).length];
+  const xpIn=stats.xp%500,xpRem=500-xpIn;
+  const[pollySaid,sPollySaid]=useState(true);
+  const msg=stats.dailyDone>=10?"You hit your daily goal! I'm so proud! 🥳":stats.dailyDone>0?`Keep going! ${10-stats.dailyDone} more to hit your goal!`:"Ready for today's adventure? Let's learn! 🌟";
+  return(<div className="su">
+    <div className="ph">
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:18}}>
+        <div><p style={{color:'rgba(255,255,255,.4)',fontSize:12,margin:'0 0 2px'}}>{greet}</p><h1 className="dp" style={{color:'#fff',fontWeight:700,fontSize:23,margin:0}}>Guest User</h1></div>
+        <button onClick={()=>{sfxTap();onLang()}} className="crd crd-sm btn" style={{padding:'7px 13px',display:'flex',alignItems:'center',gap:6,border:'none',cursor:'pointer'}}>
+          <span style={{fontSize:17}}>{LM[lang]?.flag}</span><span style={{color:'#fff',fontWeight:700,fontSize:11}}>{LM[lang]?.name} ▾</span>
+        </button>
+      </div>
+      {pollySaid&&<PollySpeech text={msg} mood="happy" onDismiss={()=>sPollySaid(false)}/>}
+      {/* Level */}
+      <div className="crd crd-lg" style={{padding:'16px 18px',marginBottom:18,background:'linear-gradient(135deg,rgba(124,58,237,.25),rgba(6,182,212,.15))'}}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
+          <div style={{display:'flex',alignItems:'center',gap:8}}><Ico name="crown" size={22}/><p className="dp" style={{color:'#fff',fontWeight:700,fontSize:14,margin:0}}>Level {stats.level+1} Unlocks</p></div>
+          <span className="gt dp" style={{fontWeight:700,fontSize:19}}>Lv.{stats.level}</span>
+        </div>
+        <div className="ptrack" style={{height:8}}><div className="pfill" style={{width:`${(xpIn/500)*100}%`,height:8}}/></div>
+        <div style={{display:'flex',justifyContent:'space-between',marginTop:5}}><span style={{color:'rgba(255,255,255,.35)',fontSize:10}}>{xpIn}/500 XP</span><span style={{color:'#a78bfa',fontSize:10,fontWeight:700}}>{xpRem} to go</span></div>
+      </div>
+      {/* Stats */}
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10,marginBottom:18}}>
+        {[{ico:'book',l:'Words',v:stats.words,bg:'linear-gradient(135deg,#7c3aed,#6d28d9)'},{ico:'flame',l:'Streak',v:`${stats.streak}`,bg:'linear-gradient(135deg,#f43f5e,#e11d48)'},{ico:'lightning',l:'Daily XP',v:`${stats.xp}`,bg:'linear-gradient(135deg,#06b6d4,#0891b2)'},{ico:'target',l:'To Practice',v:stats.toPrac,bg:'linear-gradient(135deg,#f59e0b,#d97706)'}].map(c=>(
+          <div key={c.l} style={{background:c.bg,borderRadius:22,padding:'14px 14px',display:'flex',alignItems:'center',gap:10}}>
+            <Ico name={c.ico} size={32}/>
+            <div><div className="dp" style={{color:'#fff',fontWeight:700,fontSize:20}}>{c.v}</div><div style={{color:'rgba(255,255,255,.65)',fontSize:11,fontWeight:600}}>{c.l}</div></div>
+          </div>
+        ))}
+      </div>
+      {/* Word of the Day */}
+      <p style={{color:'rgba(255,255,255,.35)',fontSize:10,fontWeight:700,letterSpacing:'.06em',marginBottom:7}}>WORD OF THE DAY</p>
+      <div className="crd" style={{padding:'16px 18px',marginBottom:16,background:'linear-gradient(135deg,rgba(245,158,11,.15),rgba(239,68,68,.1))',borderColor:'rgba(245,158,11,.2)'}}>
+        <div style={{display:'flex',alignItems:'center',gap:12}}>
+          <div style={{width:50,height:50,borderRadius:16,background:'linear-gradient(135deg,#f59e0b,#ef4444)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,flexShrink:0}}>{wotd.e}</div>
+          <div style={{flex:1}}>
+            <div style={{display:'flex',alignItems:'baseline',gap:8,marginBottom:2}}>
+              <span className="dp" style={{color:'#fff',fontWeight:700,fontSize:21}}>{wotd.w}</span>
+              <button onClick={()=>{sfxTap();speak(wotd.w,lang)}} style={{background:'none',border:'none',cursor:'pointer',padding:0,display:'flex',alignItems:'center'}}><Ico name="speaker" size={16}/></button>
+            </div>
+            <span style={{color:'#fbbf24',fontWeight:700,fontSize:13}}>{wotd.t}</span>
+            <p style={{color:'rgba(255,255,255,.4)',fontSize:10,margin:'2px 0 0',fontStyle:'italic'}}>"{wotd.ex}"</p>
+          </div>
+        </div>
+      </div>
+      {/* Daily goal */}
+      <div className="crd" style={{padding:'16px 18px',marginBottom:16}}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
+          <div style={{display:'flex',alignItems:'center',gap:8}}><Ico name="target" size={20}/><p className="dp" style={{color:'#fff',fontWeight:700,fontSize:13,margin:0}}>Daily Vocab Workout</p></div>
+          <span style={{color:'#a78bfa',fontWeight:700,fontSize:12}}>{Math.min(stats.dailyDone||0,10)}/10</span>
+        </div>
+        <div className="ptrack" style={{height:7,marginBottom:10}}><div className="pfill pfgr" style={{width:`${Math.min((stats.dailyDone||0)/10*100,100)}%`,height:7}}/></div>
+        <button onClick={()=>{sfxTap();onNav('learn')}} className="btn btn-p" style={{width:'100%',padding:'12px',fontSize:13,display:'flex',alignItems:'center',justifyContent:'center',gap:8}}><Ico name="rocket" size={18}/>Start Practice</button>
+      </div>
+      {/* Quick actions */}
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8}}>
+        {[{ico:'flash',l:'Flash',s:'learn'},{ico:'book',l:'Dict',s:'dict'},{ico:'analyze',l:'Analyze',s:'text'}].map(a=>(
+          <button key={a.l} onClick={()=>{sfxTap();onNav(a.s)}} className="crd crd-sm btn" style={{padding:'13px 8px',display:'flex',flexDirection:'column',alignItems:'center',gap:6,cursor:'pointer',border:'none'}}>
+            <Ico name={a.ico} size={28}/><span style={{color:'rgba(255,255,255,.6)',fontSize:10,fontWeight:700}}>{a.l}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>);
+}
+
+/* ── MAP ── */
+function MapScreen({onAct,progress,stats}){
+  const[showPay,sPay]=useState(false);
+  const acts=['pic','listen','flash','fill','drag'];
+  const isles=ISLANDS.map((isle,i)=>{
+    const prog=progress[isle.id]||0,done=prog>=isle.total;
+    const unlocked=i===0||done||(progress[ISLANDS[i-1]?.id]||0)>0;
+    const isLocked=!isle.free&&!stats.premium;
+    return{...isle,prog,done,unlocked,isCurrent:unlocked&&!done,isLocked:!unlocked||isLocked};
+  });
+  const start=isle=>{
+    if(isle.isLocked){if(!isle.free)sPay(true);return}
+    sfxTap();onAct(acts[Math.floor(Math.random()*acts.length)],isle.id);
+  };
+  return(<div className="su">
+    <div className="ph">
+      <div style={{display:'flex',alignItems:'center',gap:12,marginBottom:4}}>
+        <Polly size={42}/>
+        <div><h1 className="dp" style={{color:'#fff',fontWeight:700,fontSize:21,margin:0}}>Treasure Map</h1><p style={{color:'rgba(255,255,255,.4)',fontSize:12,margin:0}}>Navigate the islands to fluency!</p></div>
+      </div>
+    </div>
+    <PollySpeech text="Each island is a new adventure! Complete lessons to sail forward! 🏝️" mood="happy"/>
+    <div style={{padding:'0 16px 20px',position:'relative'}}>
+      <svg width="100%" height={isles.length*100} style={{position:'absolute',top:0,left:0,pointerEvents:'none',zIndex:0}}>
+        {isles.slice(0,-1).map((isle,i)=>{
+          const x1=i%2===0?120:260,x2=(i+1)%2===0?120:260;
+          const y1=i*100+45,y2=(i+1)*100+45;
+          return<line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(124,58,237,.2)" strokeWidth="3" strokeDasharray="8 6"/>;
+        })}
+      </svg>
+      {isles.map((isle,i)=>(
+        <div key={isle.id} style={{display:'flex',justifyContent:i%2===0?'flex-start':'flex-end',padding:`0 8%`,marginBottom:14,position:'relative',zIndex:1}}>
+          <div className={`isle ${isle.done?'done':isle.isCurrent?'cur':''} ${isle.isLocked?'lkd':''}`} onClick={()=>start(isle)}>
+            <div className="isle-o" style={{background:isle.isLocked?'rgba(255,255,255,.04)':`linear-gradient(135deg,${isle.color},${isle.color}aa)`,boxShadow:isle.isCurrent?`0 6px 24px ${isle.color}66`:'none'}}>
+              <Ico name={isle.icon} size={36}/>
+              {isle.isLocked&&<span className="chain"><Ico name="lock" size={20}/></span>}
+              {isle.done&&<div style={{position:'absolute',top:-4,right:-4,width:22,height:22,borderRadius:'50%',background:'#10b981',display:'flex',alignItems:'center',justifyContent:'center',boxShadow:'0 2px 8px rgba(16,185,129,.5)'}}><Ico name="check" size={16}/></div>}
+            </div>
+            <p className="dp" style={{color:isle.isLocked?'rgba(255,255,255,.25)':'#fff',fontWeight:700,fontSize:11,margin:0,textAlign:'center',maxWidth:90}}>{isle.title}</p>
+            {!isle.isLocked&&!isle.done&&(<div className="ptrack" style={{height:4,width:76}}><div className="pfill" style={{width:`${(isle.prog/isle.total)*100}%`,height:4}}/></div>)}
+            {isle.isLocked&&!isle.free&&<span style={{color:'rgba(255,255,255,.2)',fontSize:9,display:'flex',alignItems:'center',gap:3}}><Ico name="crown" size={12}/>Premium</span>}
+          </div>
+        </div>
+      ))}
+    </div>
+    {/* Practice modes */}
+    <div style={{padding:'0 20px 20px'}}>
+      <p style={{color:'rgba(255,255,255,.35)',fontSize:10,fontWeight:700,letterSpacing:'.06em',marginBottom:10}}>PRACTICE MODES</p>
+      {[{id:'pic',ico:'picmatch',l:'Picture Match',d:'Match words to images',bg:'linear-gradient(135deg,#7c3aed,#6d28d9)'},
+        {id:'listen',ico:'listen',l:'Listening Quiz',d:'Hear it, pick it',bg:'linear-gradient(135deg,#06b6d4,#0891b2)'},
+        {id:'flash',ico:'flash',l:'Flashcards',d:'Flip & remember',bg:'linear-gradient(135deg,#f43f5e,#e11d48)'},
+        {id:'fill',ico:'fill',l:'Fill the Blank',d:'Complete sentences',bg:'linear-gradient(135deg,#3b82f6,#6366f1)'},
+        {id:'drag',ico:'drag',l:'Word Order',d:'Tap words into order',bg:'linear-gradient(135deg,#f59e0b,#d97706)'},
+      ].map(a=>(
+        <button key={a.id} onClick={()=>{sfxTap();onAct(a.id,null)}} className="btn" style={{background:a.bg,borderRadius:18,padding:'13px 16px',display:'flex',alignItems:'center',gap:12,width:'100%',marginBottom:8,textAlign:'left',border:'none'}}>
+          <Ico name={a.ico} size={32}/>
+          <div style={{flex:1}}><p style={{color:'#fff',fontWeight:700,fontSize:14,margin:'0 0 1px'}}>{a.l}</p><p style={{color:'rgba(255,255,255,.6)',fontSize:11,margin:0}}>{a.d}</p></div>
+          <span style={{color:'rgba(255,255,255,.4)',fontSize:18}}>›</span>
+        </button>
+      ))}
+    </div>
+    {showPay&&<div className="mdl-ov" onClick={()=>sPay(false)}>
+      <div className="mdl-sh" onClick={e=>e.stopPropagation()}>
+        <div style={{width:36,height:4,background:'rgba(255,255,255,.15)',borderRadius:100,margin:'0 auto 18px'}}/>
+        <div style={{textAlign:'center'}}>
+          <div style={{display:'flex',justifyContent:'center',marginBottom:10}}><Polly size={64}/></div>
+          <h3 className="dp" style={{color:'#fff',fontWeight:700,fontSize:21,margin:'0 0 6px'}}>Unlock All Islands!</h3>
+          <p style={{color:'rgba(255,255,255,.5)',fontSize:13,marginBottom:18}}>Get unlimited access to all 10 islands, exclusive activities, and bonus XP!</p>
+          <div className="paywall" style={{marginBottom:16}}>
+            <div style={{display:'flex',justifyContent:'center',gap:8,marginBottom:10}}><Ico name="crown" size={28}/><p className="dp" style={{color:'#fbbf24',fontWeight:700,fontSize:19,margin:'auto 0'}}>PollyLingua Premium</p></div>
+            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10,marginBottom:12}}>
+              <div className="crd crd-sm" style={{padding:'13px 10px'}}><p style={{color:'#fff',fontWeight:800,fontSize:17,margin:'0 0 2px'}}>$4.99</p><p style={{color:'rgba(255,255,255,.4)',fontSize:10,margin:0}}>Monthly</p></div>
+              <div className="crd crd-sm" style={{padding:'13px 10px',background:'rgba(245,158,11,.15)',borderColor:'rgba(245,158,11,.3)'}}><p style={{color:'#fbbf24',fontWeight:800,fontSize:17,margin:'0 0 2px'}}>$29.99</p><p style={{color:'rgba(255,255,255,.4)',fontSize:10,margin:0}}>Yearly (save 50%)</p></div>
+            </div>
+            <button className="btn btn-g" style={{width:'100%',padding:'15px',fontSize:15,display:'flex',alignItems:'center',justifyContent:'center',gap:8}}><Ico name="rocket" size={20}/>Start Free Trial</button>
+          </div>
+          <button onClick={()=>sPay(false)} style={{background:'none',border:'none',color:'rgba(255,255,255,.35)',cursor:'pointer',fontSize:12,fontWeight:600}}>Maybe later</button>
+        </div>
+      </div>
+    </div>}
+  </div>);
+}
+
+/* ── DICTIONARY ── */
+function Dict({lang}){
+  const base=V[lang]||V.es;
+  const cats=['All',...new Set(base.map(w=>w.c))];
+  const[cat,sCat]=useState('All'),[search,sSrch]=useState(''),[adding,sAdd]=useState(false);
+  const[list,sList]=useState(base),[newW,sNewW]=useState({w:'',t:'',c:'Greetings',ex:'',e:'📝'});
+  useEffect(()=>{sList(V[lang]||V.es)},[lang]);
+  const filtered=list.filter(w=>(cat==='All'||w.c===cat)&&(w.w.toLowerCase().includes(search.toLowerCase())||w.t.toLowerCase().includes(search.toLowerCase())));
+  const saveNew=()=>{if(!newW.w||!newW.t)return;sList(l=>[...l,{...newW,id:Date.now()}]);sNewW({w:'',t:'',c:'Greetings',ex:'',e:'📝'});sAdd(false);sfxCoin()};
+  const del=id=>{sList(l=>l.filter(w=>w.id!==id));sfxTap()};
+  const spk=word=>{sfxTap();speak(word,lang)};
+  return(<div className="su">
+    <div className="ph">
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}}>
+        <div style={{display:'flex',alignItems:'center',gap:10}}><Ico name="book" size={28}/><div><h1 className="dp" style={{color:'#fff',fontWeight:700,fontSize:21,margin:'0 0 1px'}}>Dictionary</h1><p style={{color:'rgba(255,255,255,.35)',fontSize:11,margin:0}}>{list.length} words · {LM[lang]?.name}</p></div></div>
+        <button onClick={()=>{sAdd(true);sfxTap()}} className="btn btn-p" style={{padding:'8px 14px',fontSize:12,display:'flex',alignItems:'center',gap:5}}><Ico name="check" size={14}/>+ Add</button>
+      </div>
+      <input className="fld" placeholder="Search words…" value={search} onChange={e=>sSrch(e.target.value)} style={{marginBottom:10}}/>
+      <div style={{display:'flex',gap:5,overflowX:'auto',paddingBottom:3,marginBottom:14}}>
+        {cats.map(c=><button key={c} className={`chip ${cat===c?'on':''}`} onClick={()=>{sCat(c);sfxTap()}}>{c}</button>)}
+      </div>
+      {adding&&<div className="crd" style={{padding:'16px',marginBottom:14}}>
+        <p className="dp" style={{color:'#fff',fontWeight:700,margin:'0 0 10px',display:'flex',alignItems:'center',gap:6}}><Ico name="fill" size={18}/>Add New Word</p>
+        <div style={{display:'flex',flexDirection:'column',gap:7}}>
+          {[['Word (native)','w'],['English translation','t'],['Example sentence','ex']].map(([ph,k])=>
+            <input key={k} className="fld" placeholder={ph} value={newW[k]} onChange={e=>sNewW({...newW,[k]:e.target.value})}/>
+          )}
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,marginTop:4}}>
+            <button onClick={()=>sAdd(false)} className="btn btn-gh" style={{padding:'11px'}}>Cancel</button>
+            <button onClick={saveNew} className="btn btn-p" style={{padding:'11px',display:'flex',alignItems:'center',justifyContent:'center',gap:5}}><Ico name="check" size={16}/>Save</button>
+          </div>
+        </div>
+      </div>}
+      {filtered.map(w=>(
+        <div key={w.id} className="wrow">
+          <div style={{width:38,height:38,borderRadius:11,background:'linear-gradient(135deg,rgba(124,58,237,.25),rgba(6,182,212,.15))',display:'flex',alignItems:'center',justifyContent:'center',fontSize:17,flexShrink:0}}>{w.e}</div>
+          <div style={{flex:1,minWidth:0}}>
+            <p style={{color:'#fff',fontWeight:700,fontSize:13,margin:'0 0 1px'}}>{w.w}</p>
+            <p style={{color:'rgba(255,255,255,.4)',fontSize:11,margin:0}}>{w.t}</p>
+          </div>
+          <button onClick={()=>spk(w.w)} style={{background:'none',border:'none',cursor:'pointer',padding:'4px',display:'flex',alignItems:'center'}}><Ico name="speaker" size={18}/></button>
+          <span style={{background:'rgba(124,58,237,.1)',color:'#a78bfa',borderRadius:8,padding:'3px 7px',fontSize:9,fontWeight:700,flexShrink:0}}>{w.c}</span>
+          <button onClick={()=>del(w.id)} className="btn btn-d" style={{padding:'5px 10px',fontSize:11}}>✕</button>
+        </div>
+      ))}
+      {filtered.length===0&&<div style={{textAlign:'center',padding:'36px 0'}}><div style={{display:'flex',justifyContent:'center',marginBottom:8}}><Ico name="analyze" size={40}/></div><p style={{color:'rgba(255,255,255,.35)',fontWeight:700}}>No words found</p></div>}
+    </div>
+  </div>);
+}
+
+/* ── TEXT ANALYZER ── */
+function Analyzer({lang}){
+  const SAMPLES={
+    es:'Hola, me llamo María. Tengo una familia grande. Mi madre se llama Rosa y mi padre se llama Juan. Tenemos un gato y un perro en casa. La escuela está cerca del mercado. Me gusta beber café por la mañana.',
+    fr:"Bonjour, je m'appelle Marie. J'ai une grande famille. Ma mère s'appelle Rose et mon père s'appelle Jean. Nous avons un chat et un chien à la maison. L'école est près du marché. J'aime boire du café le matin.",
+    de:'Hallo, ich heiße Maria. Ich habe eine große Familie. Meine Mutter heißt Rosa und mein Vater heißt Johann. Wir haben eine Katze und einen Hund zu Hause. Die Schule ist in der Nähe des Marktes. Ich trinke gerne Kaffee am Morgen.',
+  };
+  const words=V[lang]||V.es;
+  const DICT=Object.fromEntries(words.map(v=>[v.w.toLowerCase(),v]));
+  const[text,sText]=useState(SAMPLES[lang]||SAMPLES.es);
+  const[editing,sEdit]=useState(false),[selected,sSel]=useState(null);
+  const[learning,sLearning]=useState(new Set()),[known,sKnown]=useState(new Set());
+  useEffect(()=>{sText(SAMPLES[lang]||SAMPLES.es);sLearning(new Set());sKnown(new Set())},[lang]);
+  const tokens=text.trim().split(/(\s+|[.,!?;:¡¿«»""'']+)/).filter(Boolean);
+  const saveL=e=>{sLearning(s=>new Set([...s,e.w.toLowerCase()]));sSel(null);sfxCoin()};
+  const saveK=e=>{sKnown(s=>new Set([...s,e.w.toLowerCase()]));sLearning(s=>{const n=new Set(s);n.delete(e.w.toLowerCase());return n});sSel(null);sfxOk()};
+  const wCount=tokens.filter(t=>/\S/.test(t)&&!/^[.,!?;:¡¿«»""'']+$/.test(t)).length;
+  return(<div className="su">
+    <div className="ph">
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:4}}>
+        <div style={{display:'flex',alignItems:'center',gap:10}}><Ico name="analyze" size={26}/><h1 className="dp" style={{color:'#fff',fontWeight:700,fontSize:21,margin:0}}>Text Analyzer</h1></div>
+        <button onClick={()=>{sEdit(!editing);sfxTap()}} className={`btn ${editing?'btn-p':'btn-gh'}`} style={{padding:'7px 13px',fontSize:11}}>{editing?'Read Mode':'Edit'}</button>
+      </div>
+      <p style={{color:'rgba(255,255,255,.35)',fontSize:12,marginBottom:14}}>Tap any word to look it up</p>
+      <PollySpeech text="Tap words you don't know! Yellow = learning, Blue = known!" mood="think"/>
+      <div style={{display:'flex',gap:7,marginBottom:14}}>
+        {[['book',wCount,'Words'],['lightning',learning.size,'Learning'],['check',known.size,'Known']].map(([ico,val,lb])=>(
+          <div key={lb} className="crd crd-sm" style={{padding:'8px 11px',display:'flex',alignItems:'center',gap:7,flex:1}}>
+            <Ico name={ico} size={18}/>
+            <div><p style={{color:'#fff',fontWeight:700,fontSize:12,margin:0}}>{val}</p><p style={{color:'rgba(255,255,255,.35)',fontSize:9,margin:0}}>{lb}</p></div>
+          </div>
+        ))}
+      </div>
+      {editing?(
+        <div>
+          <textarea className="fld" rows={7} value={text} onChange={e=>sText(e.target.value)} placeholder="Paste text here…"/>
+          <button onClick={()=>sEdit(false)} className="btn btn-p" style={{width:'100%',padding:'12px',fontSize:13,marginTop:9,display:'flex',alignItems:'center',justifyContent:'center',gap:7}}><Ico name="analyze" size={18}/>Analyze →</button>
+        </div>
+      ):(
+        <div className="crd" style={{padding:'16px',lineHeight:2.1,marginBottom:12}}>
+          {tokens.map((w,i)=>{
+            if(/^\s+$/.test(w))return<span key={i}>{w}</span>;
+            const clean=w.replace(/[.,!?;:¡¿«»""'']/g,'').toLowerCase();
+            const entry=DICT[clean];
+            const isL=learning.has(clean),isK=known.has(clean);
+            const cls=isL?'aw aw-L':isK?'aw aw-K':'aw aw-N';
+            return(<span key={i} className={cls} style={{cursor:entry?'pointer':'default'}} onClick={()=>{if(entry){sSel(entry);sfxTap()}}} title={entry?`${entry.t} — tap to look up`:''}>{w}</span>);
+          })}
+        </div>
+      )}
+      <div style={{display:'flex',gap:12,marginBottom:12}}>
+        {[['rgba(250,204,21,.25)','#fde047','Learning'],['rgba(96,165,250,.2)','#93c5fd','Known'],['transparent','rgba(255,255,255,.4)','Unknown']].map(([bg,col,lbl])=>(
+          <div key={lbl} style={{display:'flex',alignItems:'center',gap:4}}>
+            <div style={{width:16,height:7,borderRadius:3,background:bg,border:`1px solid ${col}`}}/><span style={{color:'rgba(255,255,255,.35)',fontSize:10}}>{lbl}</span>
+          </div>
+        ))}
+      </div>
+      {selected&&(
+        <div className="crd pi" style={{padding:'18px',background:'rgba(124,58,237,.15)',borderColor:'rgba(124,58,237,.25)'}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:8}}>
+            <div>
+              <div style={{display:'flex',alignItems:'center',gap:8}}>
+                <p className="dp" style={{color:'#fff',fontWeight:700,fontSize:19,margin:'0 0 1px'}}>{selected.w}</p>
+                <button onClick={()=>{sfxTap();speak(selected.w,lang)}} style={{background:'none',border:'none',cursor:'pointer',padding:0,display:'flex'}}><Ico name="speaker" size={16}/></button>
+              </div>
+              <p style={{color:'#a78bfa',fontWeight:700,fontSize:14,margin:0}}>{selected.t}</p>
+            </div>
+            <button onClick={()=>sSel(null)} style={{background:'none',border:'none',color:'rgba(255,255,255,.3)',cursor:'pointer',fontSize:16}}>✕</button>
+          </div>
+          <p style={{color:'rgba(255,255,255,.5)',fontSize:12,margin:'0 0 10px',fontStyle:'italic'}}>"{selected.ex}"</p>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}}>
+            <button onClick={()=>saveL(selected)} className="btn btn-g" style={{padding:'10px',fontSize:11,display:'flex',alignItems:'center',justifyContent:'center',gap:5}}><Ico name="star" size={16}/>Learning</button>
+            <button onClick={()=>saveK(selected)} className="btn btn-p" style={{padding:'10px',fontSize:11,display:'flex',alignItems:'center',justifyContent:'center',gap:5}}><Ico name="check" size={16}/>I Know It</button>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>);
+}
+
+/* ── PROFILE ── */
+function Profile({stats,pollyVariant,sPollyVariant}){
+  const[tab,sTab]=useState('stats');
+  const achs=ACHIEVEMENTS.map(a=>({...a,unlocked:a.req(stats)}));
+  return(<div className="su">
+    <div style={{padding:'42px 20px 0',textAlign:'center',marginBottom:18}}>
+      <Polly size={76} mood="love" style={{margin:'0 auto 10px'}}/>
+      <h1 className="dp" style={{color:'#fff',fontWeight:700,fontSize:19,margin:'0 0 3px'}}>Guest User</h1>
+      <p style={{color:'rgba(255,255,255,.4)',fontSize:12,margin:'0 0 12px'}}>Language Explorer</p>
+      <div style={{display:'flex',justifyContent:'center',gap:5}}>
+        {Object.values(LM).map(l=><span key={l.flag} style={{background:'rgba(255,255,255,.08)',borderRadius:100,padding:'4px 10px',fontSize:15}}>{l.flag}</span>)}
+      </div>
+    </div>
+    <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:1,margin:'0 20px 18px',background:'rgba(255,255,255,.04)',borderRadius:22,overflow:'hidden',border:'1px solid rgba(255,255,255,.06)'}}>
+      {[['lightning',stats.xp,'XP'],['flame',stats.streak,'Streak'],['book',stats.words,'Words']].map(([ico,val,lb])=>(
+        <div key={lb} style={{padding:'14px 8px',textAlign:'center'}}><div style={{display:'flex',justifyContent:'center',marginBottom:3}}><Ico name={ico} size={22}/></div><div className="dp" style={{color:'#fff',fontWeight:700,fontSize:16}}>{val}</div><div style={{color:'rgba(255,255,255,.35)',fontSize:9,fontWeight:700}}>{lb}</div></div>
+      ))}
+    </div>
+    <div style={{padding:'0 20px 20px'}}>
+      <div style={{display:'flex',gap:5,marginBottom:14,background:'rgba(255,255,255,.04)',borderRadius:100,padding:'3px'}}>
+        {[['stats','Stats'],['ach','Badges'],['lb','Board'],['skins','🦜 Polly']].map(([id,label])=>(
+          <button key={id} onClick={()=>{sTab(id);sfxTap()}} className="btn" style={{flex:1,padding:'8px 4px',fontSize:10,fontWeight:700,background:tab===id?'linear-gradient(135deg,#7c3aed,#06b6d4)':'transparent',color:tab===id?'#fff':'rgba(255,255,255,.4)',border:'none',cursor:'pointer'}}>{label}</button>
+        ))}
+      </div>
+      {tab==='stats'&&<div className="su">
+        <div className="crd" style={{padding:'16px',marginBottom:10}}>
+          <p style={{color:'rgba(255,255,255,.4)',fontSize:10,margin:'0 0 5px',fontWeight:700}}>LEVEL PROGRESS</p>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
+            <span className="gt dp" style={{fontWeight:700,fontSize:15}}>Level {stats.level}</span>
+            <span style={{color:'rgba(255,255,255,.35)',fontSize:11}}>{500-(stats.xp%500)} XP to Lv.{stats.level+1}</span>
+          </div>
+          <div className="ptrack" style={{height:9}}><div className="pfill" style={{width:`${(stats.xp%500)/5}%`,height:9}}/></div>
+        </div>
+        {[{ico:'flame',l:'Current Streak',v:`${stats.streak} days`,cl:'#f97316'},{ico:'trophy',l:'Best Streak',v:`${Math.max(stats.streak,stats.bestStreak||stats.streak)} days`,cl:'#ec4899'},{ico:'target',l:'Study Time',v:`${Math.floor((stats.xp||0)/60)}h ${(stats.xp||0)%60}m`,cl:'#06b6d4'},{ico:'check',l:'Lessons Done',v:`${stats.dailyDone||0}`,cl:'#10b981'},{ico:'shield',l:'Accuracy',v:`${Math.min(100,70+Math.floor((stats.words||0)/2))}%`,cl:'#7c3aed'}].map(s=>(
+          <div key={s.l} className="wrow"><div style={{width:34,height:34,borderRadius:11,background:`${s.cl}22`,display:'flex',alignItems:'center',justifyContent:'center'}}><Ico name={s.ico} size={20}/></div><span style={{color:'rgba(255,255,255,.6)',fontSize:12,flex:1}}>{s.l}</span><span style={{color:'#fff',fontWeight:700,fontSize:13}}>{s.v}</span></div>
+        ))}
+      </div>}
+      {tab==='ach'&&<div className="su"><div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:9}}>
+        {achs.map(a=>(
+          <div key={a.id} className="crd crd-sm pi" style={{padding:'16px 11px',textAlign:'center',...(a.unlocked?{background:'rgba(124,58,237,.15)',borderColor:'rgba(124,58,237,.2)'}:{})}}>
+            <div className={`abg ${a.unlocked?'ul':'lk'}`} style={{margin:'0 auto 7px'}}><Ico name={a.icon} size={28}/></div>
+            <p style={{color:a.unlocked?'#fff':'rgba(255,255,255,.3)',fontWeight:700,fontSize:11,margin:'0 0 2px'}}>{a.title}</p>
+            <p style={{color:'rgba(255,255,255,.3)',fontSize:9,margin:0}}>{a.desc}</p>
+            {a.unlocked&&<p style={{color:'#22d3ee',fontSize:9,fontWeight:700,margin:'3px 0 0',display:'flex',alignItems:'center',justifyContent:'center',gap:3}}><Ico name="check" size={11}/>Unlocked</p>}
+          </div>
+        ))}
+      </div></div>}
+      {tab==='lb'&&<div className="su">
+        <div style={{display:'flex',alignItems:'flex-end',justifyContent:'center',gap:8,marginBottom:18}}>
+          {[LB[1],LB[0],LB[2]].map((u,pos)=>{
+            const h=['90px','114px','72px'],m=['star','crown','trophy'];
+            return(<div key={u.rank} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:4}}>
+              <div style={{width:48,height:48,borderRadius:'50%',background:u.me?'linear-gradient(135deg,#7c3aed,#06b6d4)':'rgba(255,255,255,.08)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:20}}>{u.av}</div>
+              <p style={{color:'#fff',fontWeight:700,fontSize:9,margin:0,maxWidth:56,textAlign:'center'}}>{u.name.split(' ')[0]}</p>
+              <div style={{width:62,height:h[pos],borderRadius:'11px 11px 0 0',background:pos===1?'linear-gradient(180deg,#f59e0b,#d97706)':'rgba(255,255,255,.06)',display:'flex',alignItems:'flex-start',justifyContent:'center',paddingTop:5}}>
+                <Ico name={m[pos]} size={22}/>
+              </div>
+            </div>);
+          })}
+        </div>
+        {LB.map(u=>(
+          <div key={u.rank} className={`lbr ${u.me?'me':''}`}>
+            <div style={{width:22,textAlign:'center'}}><Ico name={u.rank<=3?['crown','star','trophy'][u.rank-1]:'target'} size={16}/></div>
+            <div style={{width:34,height:34,borderRadius:'50%',background:u.me?'linear-gradient(135deg,#7c3aed,#06b6d4)':'rgba(255,255,255,.08)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:16,flexShrink:0}}>{u.av}</div>
+            <div style={{flex:1}}><p style={{color:u.me?'#fff':'rgba(255,255,255,.7)',fontWeight:700,fontSize:12,margin:'0 0 1px'}}>{u.name}{u.me?' (You)':''}</p><p style={{color:'rgba(255,255,255,.3)',fontSize:10,margin:0}}>Lv.{u.lvl}</p></div>
+            <span className="gt" style={{fontWeight:800,fontSize:12}}>{u.xp.toLocaleString()}</span>
+          </div>
+        ))}
+      </div>}
+      {tab==='skins'&&<div className="su">
+        <p style={{color:'rgba(255,255,255,.45)',fontSize:11,textAlign:'center',margin:'0 0 14px',fontWeight:600}}>CHOOSE YOUR POLLY</p>
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:10}}>
+          {Object.entries(POLLY_VARIANTS).map(([key,v])=>{
+            const unlocked=v.free||(v.req==='7d'&&stats.streak>=7)||stats.premium;
+            const selected=(pollyVariant||'teal')===key;
+            return(
+              <button key={key} onClick={()=>{
+                if(unlocked){sPollyVariant(key);window._pv=key;sfxUnlock();}
+                else sfxNo();
+              }} className="crd btn pi"
+                style={{padding:'14px 8px 10px',display:'flex',flexDirection:'column',alignItems:'center',gap:4,
+                  border:selected?'2px solid #7c3aed':'1px solid rgba(255,255,255,.07)',
+                  background:selected?'rgba(124,58,237,.18)':'rgba(255,255,255,.03)',
+                  cursor:'pointer',position:'relative',borderRadius:18}}>
+                <div style={{filter:unlocked?'none':'grayscale(0.75) brightness(0.6)'}}>
+                  <Polly size={52} mood="happy" variant={key}/>
+                </div>
+                <p style={{color:selected?'#c4b5fd':'rgba(255,255,255,.65)',fontWeight:700,fontSize:10,margin:0}}>{v.name}</p>
+                {!unlocked&&<div style={{position:'absolute',top:6,right:7,display:'flex',alignItems:'center',gap:2}}>
+                  {v.premium?<Ico name="crown" size={12}/>:<Ico name="flame" size={12}/>}
+                </div>}
+                {selected&&<div style={{position:'absolute',top:6,left:7}}><Ico name="check" size={13}/></div>}
+                {!unlocked&&<p style={{color:'rgba(255,255,255,.28)',fontSize:8,margin:0,textAlign:'center'}}>{v.premium?'Premium':v.desc}</p>}
+              </button>
+            );
+          })}
+        </div>
+        {!stats.premium&&<div className="crd" style={{marginTop:14,padding:'14px 16px',background:'rgba(124,58,237,.1)',border:'1px solid rgba(124,58,237,.25)',textAlign:'center',borderRadius:18}}>
+          <div style={{display:'flex',justifyContent:'center',gap:6,marginBottom:7,alignItems:'center'}}>
+            <Ico name="crown" size={18}/>
+            <span className="dp" style={{color:'#a78bfa',fontWeight:700,fontSize:13}}>Unlock All Parrots</span>
+          </div>
+          <p style={{color:'rgba(255,255,255,.4)',fontSize:11,margin:'0 0 10px'}}>Go Premium to unlock Rio, Blaze, Skye & Onyx!</p>
+          <button className="btn btn-p" style={{padding:'9px 24px',fontSize:12,fontWeight:700}}>Go Premium ✨</button>
+        </div>}
+      </div>}
+    </div>
+  </div>);
+}
+
+function LangModal({onClose,lang,setLang}){
+  return(<div className="mdl-ov" onClick={onClose}><div className="mdl-sh" onClick={e=>e.stopPropagation()}>
+    <div style={{width:36,height:4,background:'rgba(255,255,255,.15)',borderRadius:100,margin:'0 auto 16px'}}/>
+    <h3 className="dp" style={{color:'#fff',fontWeight:700,fontSize:17,margin:'0 0 14px',textAlign:'center'}}>Choose Language</h3>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8}}>
+      {Object.entries(LM).map(([code,meta])=>(
+        <button key={code} onClick={()=>{setLang(code);sfxTap();onClose()}} className={`crd crd-sm btn ${code===lang?'btn-p':''}`}
+          style={{padding:'13px 8px',display:'flex',flexDirection:'column',alignItems:'center',gap:5,border:code===lang?'none':'1px solid rgba(255,255,255,.08)',cursor:'pointer'}}>
+          <span style={{fontSize:24}}>{meta.flag}</span>
+          <span style={{color:'#fff',fontWeight:700,fontSize:11}}>{meta.name}</span>
+          {code===lang&&<Ico name="check" size={14}/>}
+        </button>
+      ))}
+    </div>
+  </div></div>);
+}
+
+/* ── APP ROOT ── */
+function App(){
+  const[screen,sScreen]=useState('home');
+  const[act,sAct]=useState(null),[actRes,sActRes]=useState(null);
+  const[toast,sToast]=useState(null),[showLang,sShowLang]=useState(false),[lang,sLang]=useState('es');
+  const[currentIsle,sCurrentIsle]=useState(null);
+  const[stats,sStats]=useDB('stats',{words:6,streak:12,xp:340,level:7,toPrac:8,dailyDone:3,premium:false,bestStreak:12});
+  const[isleProg,sIsleProg]=useDB('isleProg',{});
+  const[pollyVariant,sPollyVariantRaw]=useDB('pollyVariant','teal');
+  const sPollyVariant=v=>{sPollyVariantRaw(v);window._pv=v;};
+  React.useEffect(()=>{window._pv=pollyVariant||'teal';},[pollyVariant]);
+  const showT=msg=>{sToast(msg);setTimeout(()=>sToast(null),3200)};
+  const actDone=res=>{
+    if(!res){sAct(null);return}
+    sActRes(res);
+    sStats(s=>{const nxp=s.xp+res.score;return{...s,xp:nxp,words:s.words+1,level:Math.floor(nxp/500)+1,dailyDone:Math.min((s.dailyDone||0)+1,10)}});
+    if(currentIsle){
+      sIsleProg(p=>{const isle=ISLANDS.find(x=>x.id===currentIsle);const prev=p[currentIsle]||0;return{...p,[currentIsle]:Math.min(prev+1,isle?isle.total:4)}});
+    }
+    showT(`+${res.score} XP earned! 🦜`);
+  };
+  const actStart=(a,isleId)=>{sAct(a);sActRes(null);sCurrentIsle(isleId||null)};
+  const actBack=()=>{sAct(null);sActRes(null);sScreen('learn')};
+
+  if(act){
+    if(actRes)return<div className="app"><div className="scr"><ActivityDone result={actRes} onBack={actBack}/></div></div>;
+    return(<div className="app"><div className="scr">
+      {act==='pic'&&<PicMatch onDone={actDone} lang={lang}/>}
+      {act==='listen'&&<ListenQuiz onDone={actDone} lang={lang}/>}
+      {act==='flash'&&<FlashCards onDone={actDone} lang={lang}/>}
+      {act==='fill'&&<FillBlank onDone={actDone} lang={lang}/>}
+      {act==='drag'&&<DragDrop onDone={actDone} lang={lang}/>}
+    </div></div>);
+  }
+
+  const NAV=[
+    {id:'home',ico:'home',l:'Home'},
+    {id:'learn',ico:'map',l:'Map'},
+    {id:'dict',ico:'book',l:'Dict'},
+    {id:'text',ico:'analyze',l:'Analyze'},
+    {id:'profile',ico:'profile',l:'Profile'},
+  ];
+
+  return(<div className="app">
+    <div className="scr">
+      {screen==='home'&&<Home stats={stats} onNav={sScreen} onLang={()=>sShowLang(true)} lang={lang}/>}
+      {screen==='learn'&&<MapScreen onAct={actStart} progress={isleProg} stats={stats}/>}
+      {screen==='dict'&&<Dict lang={lang}/>}
+      {screen==='text'&&<Analyzer lang={lang}/>}
+      {screen==='profile'&&<Profile stats={stats} pollyVariant={pollyVariant} sPollyVariant={sPollyVariant}/>}
+    </div>
+    <nav className="bnav">
+      {NAV.map(n=><button key={n.id} className={`nb ${screen===n.id?'on':''}`} onClick={()=>{sScreen(n.id);sfxTap()}}>
+        <span className="ni"><Ico name={n.ico} size={screen===n.id?26:22}/></span>
+        <span>{n.l}</span>
+      </button>)}
+    </nav>
+    {toast&&<Toast msg={toast} onClose={()=>sToast(null)}/>}
+    {showLang&&<LangModal onClose={()=>sShowLang(false)} lang={lang} setLang={sLang}/>}
+  </div>);
+}
+
+const root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App/>);
+</script>
+</body>
+</html>
+
